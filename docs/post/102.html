@@ -39,7 +39,7 @@ k8s集群至少准备3台机器，一台master，两台worker。">
 <meta property="og:url" content="https://bbs.017121.xyz/post/102.html">
 <meta property="og:image" content="/img/123.png">
 <title>K8S安装与部署（ubuntu22.04）</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -149,88 +149,109 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </table></markdown-accessiblity-table>
 <h3>2.2 准备Root用户</h3>
 <p>因为ubuntu默认没有开启root用户，而使用root操作会方便很多。 设置root密码</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo passwd root</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo passwd root
+</code></pre>
 <p>切换root</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">su - root</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">su - root
+</code></pre>
 <h3>2.3 设置主机名</h3>
 <blockquote>
 <p>分别为三台机器设置主机名</p>
 </blockquote>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo hostnamectl set-hostname <span class="pl-s"><span class="pl-pds">"</span>k8smaster<span class="pl-pds">"</span></span>
-sudo hostnamectl set-hostname <span class="pl-s"><span class="pl-pds">"</span>k8snode1<span class="pl-pds">"</span></span>
-sudo hostnamectl set-hostname <span class="pl-s"><span class="pl-pds">"</span>k8snode2<span class="pl-pds">"</span></span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo hostnamectl set-hostname "k8smaster"
+sudo hostnamectl set-hostname "k8snode1"
+sudo hostnamectl set-hostname "k8snode2"
+</code></pre>
 <h3>2.4 域名写入host文件</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cat <span class="pl-k">&gt;&gt;</span> /etc/hosts <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
-<span class="pl-s">192.168.31.224 k8smaster</span>
-<span class="pl-s">192.168.31.225 k8snode1</span>
-<span class="pl-s">192.168.31.226 k8snode2</span>
-<span class="pl-s"># 如果你想多玩几台机器，也可以自行添加</span>
-<span class="pl-s">192.168.31.227 k8snode3</span>
-<span class="pl-s"><span class="pl-k">EOF</span></span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cat &gt;&gt; /etc/hosts &lt;&lt; EOF
+192.168.31.224 k8smaster
+192.168.31.225 k8snode1
+192.168.31.226 k8snode2
+# 如果你想多玩几台机器，也可以自行添加
+192.168.31.227 k8snode3
+EOF
+</code></pre>
 <p>可以在master上使用<code class="notranslate">ping</code>命令验证</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">ping -c 2 k8snode1</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">ping -c 2 k8snode1
+</code></pre>
 <h3>2.5 时间同步</h3>
 <p>分布式要解决的一个问题就是时钟同步，这里我们借助阿里云服务，实现集群节点与阿里云时钟同步 设置时区为上海</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">timedatectl set-timezone Asia/Shanghai</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">timedatectl set-timezone Asia/Shanghai
+</code></pre>
 <h4>安装ntpdate并与阿里云同步</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y ntpsec-ntpdate
-ntpdate ntp.aliyun.com</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y ntpsec-ntpdate
+ntpdate ntp.aliyun.com
+</code></pre>
 <h4>配置自动同步</h4>
 <p>使用<code class="notranslate">crontab</code>设置定时任务，每天晚上0点执行 终端输入</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">crontab -e</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">crontab -e
+</code></pre>
 <p>选择一个合适的编辑器，然后在配置末尾加上如下代码，表示每晚0点执行同步命令</p>
-<div class="highlight highlight-source-c"><pre class="notranslate"><span class="pl-c1">0</span> <span class="pl-c1">0</span> <span class="pl-c1">*</span> <span class="pl-c1">*</span> <span class="pl-c1">*</span> <span class="pl-s1">ntpdate</span> <span class="pl-s1">ntp</span>.<span class="pl-c1">aliyun</span>.<span class="pl-c1">com</span></pre></div>
+<pre lang="c" class="notranslate"><code class="notranslate">0 0 * * * ntpdate ntp.aliyun.com
+</code></pre>
 <h3>2.6 配置内核转发和网桥过滤</h3>
 <p>生成配置</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cat <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span> | tee /etc/sysctl.d/k8s.conf</span>
-<span class="pl-s">net.bridge.bridge-nf-call-ip6tables = 1</span>
-<span class="pl-s">net.bridge.bridge-nf-call-iptables = 1</span>
-<span class="pl-s">net.ipv4.ip_forward = 1</span>
-<span class="pl-s"><span class="pl-k">EOF</span></span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cat &lt;&lt; EOF | tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-ip6tables = 1
+net.bridge.bridge-nf-call-iptables = 1
+net.ipv4.ip_forward = 1
+EOF
+</code></pre>
 <p>如上配置需要加在如下两个模块</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">modprobe overlay
-modprobe br_netfilter</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">modprobe overlay
+modprobe br_netfilter
+</code></pre>
 <p>写到配置文件，永久生效</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cat <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span> | tee /etc/modules-load.d/k8s.conf</span>
-<span class="pl-s">overlay</span>
-<span class="pl-s">br_netfilter</span>
-<span class="pl-s"><span class="pl-k">EOF</span></span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cat &lt;&lt; EOF | tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+</code></pre>
 <p>应用配置</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sysctl --system</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sysctl --system
+</code></pre>
 <h3>2.7 安装ipvs</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">apt install -y ipset ipvsadm</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">apt install -y ipset ipvsadm
+</code></pre>
 <p>配置ipvsadm的模块，这些都是算法模块，目的是为了让开机自动加载</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cat <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span> | tee /etc/modules-load.d/ipvs.conf</span>
-<span class="pl-s">ip_vs</span>
-<span class="pl-s">ip_vs_rr</span>
-<span class="pl-s">ip_VS_wrr</span>
-<span class="pl-s">ip_vs_sh</span>
-<span class="pl-s">nf_conntrack</span>
-<span class="pl-s"><span class="pl-k">EOF</span></span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cat &lt;&lt; EOF | tee /etc/modules-load.d/ipvs.conf
+ip_vs
+ip_vs_rr
+ip_VS_wrr
+ip_vs_sh
+nf_conntrack
+EOF
+</code></pre>
 <p>编写脚本自动加载</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cat <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span> | tee ipvs.sh</span>
-<span class="pl-s">#!/bin/sh</span>
-<span class="pl-s">modprobe -- ip_vs</span>
-<span class="pl-s">modprobe -- ip_vs_rr</span>
-<span class="pl-s">modprobe -- ip_vs_wrr</span>
-<span class="pl-s">modprobe -- ip_vs_sh</span>
-<span class="pl-s">modprobe -- nf_conntrack</span>
-<span class="pl-s"><span class="pl-k">EOF</span></span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cat &lt;&lt; EOF | tee ipvs.sh
+#!/bin/sh
+modprobe -- ip_vs
+modprobe -- ip_vs_rr
+modprobe -- ip_vs_wrr
+modprobe -- ip_vs_sh
+modprobe -- nf_conntrack
+EOF
+</code></pre>
 <p>执行脚本</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sh ipvs.sh</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sh ipvs.sh
+</code></pre>
 <p>验证脚本是否生效</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">lsmod <span class="pl-k">|</span> grep ip_vs</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">lsmod | grep ip_vs
+</code></pre>
 <h3>2.8 关闭swap分区</h3>
 <p><strong>步骤1：首先，查看当前启用的交换分区，可以使用 swapon 命令：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo swapon --show</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo swapon --show
+</code></pre>
 <p>输出会类似于：</p>
 <pre class="notranslate"><code class="notranslate">NAME      TYPE  SIZE   USED  PRIO
 /dev/sda2 partition 4G    0B    -2
 </code></pre>
 <p><strong>步骤2：禁用交换分区</strong> 下面命令只是临时禁用</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo swapoff -a</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo swapoff -a
+</code></pre>
 <p><strong>步骤 3：禁止交换分区在系统启动时自动挂载</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo vim /etc/fstab</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo vim /etc/fstab
+</code></pre>
 <p>注释掉如下行</p>
 <pre class="notranslate"><code class="notranslate">/dev/sda2 none swap sw 0 0
 </code></pre>
@@ -254,123 +275,136 @@ modprobe br_netfilter</pre></div>
 <ol>
 <li>安装apt仓库</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Add Docker's official GPG key:</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># Add Docker's official GPG key:
 sudo apt-get update
 sudo apt-get install ca-certificates curl
 sudo install -m 0755 -d /etc/apt/keyrings
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-<span class="pl-c"><span class="pl-c">#</span> Add the repository to Apt sources:</span>
-<span class="pl-c1">echo</span> \
-  <span class="pl-s"><span class="pl-pds">"</span>deb [arch=<span class="pl-s"><span class="pl-pds">$(</span>dpkg --print-architecture<span class="pl-pds">)</span></span> signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu <span class="pl-cce">\</span></span>
-<span class="pl-s">  <span class="pl-s"><span class="pl-pds">$(</span>. /etc/os-release <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${UBUNTU_CODENAME<span class="pl-k">:-</span><span class="pl-smi">$VERSION_CODENAME</span>}</span><span class="pl-pds">"</span></span><span class="pl-pds">)</span></span> stable<span class="pl-pds">"</span></span> <span class="pl-k">|</span> \
-  sudo tee /etc/apt/sources.list.d/docker.list <span class="pl-k">&gt;</span> /dev/null
-sudo apt-get update</pre></div>
+# Add the repository to Apt sources:
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release &amp;&amp; echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+sudo apt-get update
+</code></pre>
 <ol start="2">
 <li>安装最新版docker</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+</code></pre>
 <ol start="3">
 <li>使用 <code class="notranslate">docker --version</code> 检查</li>
 </ol>
 <h3>3.2 配置Docker镜像加速</h3>
 <p>众所周知，国内docker下载镜像很困难，需要我们手动设置国内的镜像源。</p>
 <p>修改 <code class="notranslate">/etc/docker/daemon.json</code>，如果该文件不存在就创建该文件并把以下内容写入文件。</p>
-<div class="highlight highlight-source-json"><pre class="notranslate">{
-  <span class="pl-ent">"registry-mirrors"</span>: [
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.1ms.run<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://doublezonline.cloud<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://dislabaiot.xyz<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.fxxk.dedyn.io<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://dockerpull.org<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.unsee.tech<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://hub.rat.dev<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.1panel.live<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.nastool.de<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.zhai.cm<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.5z5f.com<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://a.ussh.net<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://docker.udayun.com<span class="pl-pds">"</span></span>,
-    <span class="pl-s"><span class="pl-pds">"</span>https://hub.geekery.cn<span class="pl-pds">"</span></span>
+<pre lang="json" class="notranslate"><code class="notranslate">{
+  "registry-mirrors": [
+    "https://docker.1ms.run",
+    "https://doublezonline.cloud",
+    "https://dislabaiot.xyz",
+    "https://docker.fxxk.dedyn.io",
+    "https://dockerpull.org",
+    "https://docker.unsee.tech",
+    "https://hub.rat.dev",
+    "https://docker.1panel.live",
+    "https://docker.nastool.de",
+    "https://docker.zhai.cm",
+    "https://docker.5z5f.com",
+    "https://a.ussh.net",
+    "https://docker.udayun.com",
+    "https://hub.geekery.cn"
   ],
-  <span class="pl-ent">"insecure-registries"</span>: [<span class="pl-s"><span class="pl-pds">"</span>kubernetes-register.sswang.com<span class="pl-pds">"</span></span>],
-  <span class="pl-ent">"exec-opts"</span>: [<span class="pl-s"><span class="pl-pds">"</span>native.cgroupdriver=systemd<span class="pl-pds">"</span></span>]
-}</pre></div>
+  "insecure-registries": ["kubernetes-register.sswang.com"],
+  "exec-opts": ["native.cgroupdriver=systemd"]
+}
+</code></pre>
 <p>然后重启</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">systemctl daemon-reload
-systemctl restart docker</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">systemctl daemon-reload
+systemctl restart docker
+</code></pre>
 <p>设置开机重启</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">systemctl <span class="pl-c1">enable</span> docker</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">systemctl enable docker
+</code></pre>
 <h3>3.3 安装cri-docker</h3>
 <p>为什么需要安装cri-docker？他相当于一个桥梁，k8s通过调用cri-docker来间接调用docker服务安装最新版本，这里为 <code class="notranslate">0.3.16</code></p>
 <p>使用wget（或其他方式）下载到服务器上</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">wget https://github.com/Mirantis/cri-dockerd/releases/download/v0.3.16/cri-dockerd-0.3.16.amd64.tgz</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">wget https://github.com/Mirantis/cri-dockerd/releases/download/v0.3.16/cri-dockerd-0.3.16.amd64.tgz
+</code></pre>
 <h3>3.3.1 配置cri-docker</h3>
 <p>解压</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">tar xf cri-dockerd-0.3.16.amd64.tgz</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">tar xf cri-dockerd-0.3.16.amd64.tgz
+</code></pre>
 <p>解压完成后，其实只有一个文件：<code class="notranslate">cri-dockerd</code></p>
 <p>我们只需要把它移动到 <code class="notranslate">/usr/bin</code> 下即可 移动文件到 <code class="notranslate">/usr/bin</code> 目录</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cp cri-dockerd/cri-dockerd /usr/local/bin/
-cp cri-dockerd/cri-dockerd /usr/bin/</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cp cri-dockerd/cri-dockerd /usr/local/bin/
+cp cri-dockerd/cri-dockerd /usr/bin/
+</code></pre>
 <p>查看版本号（只为验证）</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cri-dockerd --version</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cri-dockerd --version
+</code></pre>
 <p>设置开机启动脚本，创建文件 <code class="notranslate">/etc/systemd/system/cri-dockerd.service</code> ，写入如下内容（完全复制即可）</p>
 <blockquote>
 <p>k8s1.32版本对应的pause是3.10</p>
 </blockquote>
-<div class="highlight highlight-source-toml"><pre class="notranslate"><span class="pl-ii">cat &gt; /etc/systemd/system/cri-dockerd.service&lt;&lt;-EOF</span>
-[<span class="pl-en">Unit</span>]
-<span class="pl-smi">Description</span>=C<span class="pl-ii">RI Interface for Docker Application Container Engine</span>
-<span class="pl-smi">Documentation</span>=h<span class="pl-ii">ttps://docs.mirantis.com</span>
-<span class="pl-smi">After</span>=n<span class="pl-ii">etwork-online.target firewalld.service docker.service</span>
-<span class="pl-smi">Wants</span>=n<span class="pl-ii">etwork-online.target</span>
-<span class="pl-smi">Requires</span>=c<span class="pl-ii">ri-dockerd.socket     </span><span class="pl-c"><span class="pl-c">#</span> 修正为 cri-dockerd.socket（与文件名一致）</span>
+<pre lang="toml" class="notranslate"><code class="notranslate">cat &gt; /etc/systemd/system/cri-dockerd.service&lt;&lt;-EOF
+[Unit]
+Description=CRI Interface for Docker Application Container Engine
+Documentation=https://docs.mirantis.com
+After=network-online.target firewalld.service docker.service
+Wants=network-online.target
+Requires=cri-dockerd.socket     # 修正为 cri-dockerd.socket（与文件名一致）
 
-[<span class="pl-en">Service</span>]
-<span class="pl-smi">Type</span>=n<span class="pl-ii">otify</span>
-<span class="pl-smi">ExecStart</span>=/<span class="pl-ii">usr/local/bin/cri-dockerd </span><span class="pl-smi">--pod-infra-container-image</span>=r<span class="pl-ii">egistry.cn-hangzhou.aliyuncs.com/google_containers/pause:3.10 \</span>
- <span class="pl-smi">--network-plugin</span>=c<span class="pl-ii">ni </span><span class="pl-smi">--cni-conf-dir</span>=/<span class="pl-ii">etc/cni/net.d </span><span class="pl-smi">--cni-bin-dir</span>=/<span class="pl-ii">opt/cni/bin </span><span class="pl-smi">--container-runtime-endpoint</span>=u<span class="pl-ii">nix:///var/run/cri-dockerd.sock </span><span class="pl-smi">--cri-dockerd-root-directory</span>=/<span class="pl-ii">var/lib/dockershim </span><span class="pl-smi">--docker-endpoint</span>=u<span class="pl-ii">nix:///var/run/docker.sock </span><span class="pl-smi">--cri-dockerd-root-directory</span>=/<span class="pl-ii">var/lib/docker</span>
-<span class="pl-smi">ExecReload</span>=/<span class="pl-ii">bin/kill -s HUP $MAINPID</span>
-<span class="pl-smi">TimeoutSec</span>=<span class="pl-c1">0</span>
-<span class="pl-smi">RestartSec</span>=<span class="pl-c1">2</span>
-<span class="pl-smi">Restart</span>=a<span class="pl-ii">lways</span>
-<span class="pl-smi">StartLimitBurst</span>=<span class="pl-c1">3</span>
-<span class="pl-smi">StartLimitInterval</span>=<span class="pl-c1">60</span><span class="pl-ii">s</span>
-<span class="pl-smi">LimitNOFILE</span>=<span class="pl-c1">inf</span><span class="pl-ii">inity</span>
-<span class="pl-smi">LimitNPROC</span>=<span class="pl-c1">inf</span><span class="pl-ii">inity</span>
-<span class="pl-smi">LimitCORE</span>=<span class="pl-c1">inf</span><span class="pl-ii">inity</span>
-<span class="pl-smi">TasksMax</span>=<span class="pl-c1">inf</span><span class="pl-ii">inity</span>
-<span class="pl-smi">Delegate</span>=y<span class="pl-ii">es</span>
-<span class="pl-smi">KillMode</span>=p<span class="pl-ii">rocess</span>
-[<span class="pl-en">Install</span>]
-<span class="pl-smi">WantedBy</span>=m<span class="pl-ii">ulti-user.target</span>
-<span class="pl-ii">EOF</span></pre></div>
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/cri-dockerd --pod-infra-container-image=registry.cn-hangzhou.aliyuncs.com/google_containers/pause:3.10 \
+ --network-plugin=cni --cni-conf-dir=/etc/cni/net.d --cni-bin-dir=/opt/cni/bin --container-runtime-endpoint=unix:///var/run/cri-dockerd.sock --cri-dockerd-root-directory=/var/lib/dockershim --docker-endpoint=unix:///var/run/docker.sock --cri-dockerd-root-directory=/var/lib/docker
+ExecReload=/bin/kill -s HUP $MAINPID
+TimeoutSec=0
+RestartSec=2
+Restart=always
+StartLimitBurst=3
+StartLimitInterval=60s
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+TasksMax=infinity
+Delegate=yes
+KillMode=process
+[Install]
+WantedBy=multi-user.target
+EOF
+</code></pre>
 <p>创建 <code class="notranslate">/etc/systemd/system/cri-docker.socket</code> 文件，并写入如下内容</p>
-<div class="highlight highlight-source-toml"><pre class="notranslate"><span class="pl-ii">cat &gt; /etc/systemd/system/cri-dockerd.socket &lt;&lt;-EOF</span>
-[<span class="pl-en">Unit</span>]
-<span class="pl-smi">Description</span>=C<span class="pl-ii">RI Docker Socket for the API</span>
-<span class="pl-smi">PartOf</span>=c<span class="pl-ii">ri-dockerd.service    </span><span class="pl-c"><span class="pl-c">#</span> 保持与服务文件名一致</span>
+<pre lang="toml" class="notranslate"><code class="notranslate">cat &gt; /etc/systemd/system/cri-dockerd.socket &lt;&lt;-EOF
+[Unit]
+Description=CRI Docker Socket for the API
+PartOf=cri-dockerd.service    # 保持与服务文件名一致
 
-[<span class="pl-en">Socket</span>]
-<span class="pl-smi">ListenStream</span>=/<span class="pl-ii">var/run/cri-dockerd.sock</span>
-<span class="pl-smi">SocketMode</span>=<span class="pl-c1">0</span><span class="pl-ii">660</span>
-<span class="pl-smi">SocketUser</span>=r<span class="pl-ii">oot</span>
-<span class="pl-smi">SocketGroup</span>=d<span class="pl-ii">ocker</span>
+[Socket]
+ListenStream=/var/run/cri-dockerd.sock
+SocketMode=0660
+SocketUser=root
+SocketGroup=docker
 
-[<span class="pl-en">Install</span>]
-<span class="pl-smi">WantedBy</span>=s<span class="pl-ii">ockets.target</span>
-<span class="pl-ii">EOF</span></pre></div>
+[Install]
+WantedBy=sockets.target
+EOF
+</code></pre>
 <p>执行开机启动</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">systemctl daemon-reload
-systemctl <span class="pl-c1">enable</span> cri-dockerd.service
-systemctl restart cri-dockerd.service</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">systemctl daemon-reload
+systemctl enable cri-dockerd.service
+systemctl restart cri-dockerd.service
+</code></pre>
 <p>验证启动信息</p>
-<div class="highlight highlight-source-ruby"><pre class="notranslate"><span class="pl-en">root</span><span class="pl-c1">@k8snode2</span><span class="pl-pds">:~</span><span class="pl-c"># ls  /var/run | grep docker</span>
-<span class="pl-en">cri</span>-<span class="pl-en">dockerd</span><span class="pl-kos">.</span><span class="pl-en">sock</span>
-<span class="pl-en">docker</span>
-<span class="pl-en">docker</span><span class="pl-kos">.</span><span class="pl-en">pid</span>
-<span class="pl-en">docker</span><span class="pl-kos">.</span><span class="pl-en">sock</span></pre></div>
+<pre lang="ruby" class="notranslate"><code class="notranslate">root@k8snode2:~# ls  /var/run | grep docker
+cri-dockerd.sock
+docker
+docker.pid
+docker.sock
+</code></pre>
 <h2>四、安装&amp;部署k8s集群</h2>
 <blockquote>
 <p><strong>第4章节的所有命令，有的需要在三台机器上都执行，有的只需要在worker上执行，有的只需要在master上执行。我会标注</strong></p>
@@ -380,90 +414,106 @@ systemctl restart cri-dockerd.service</pre></div>
 <ol>
 <li>更新 <code class="notranslate">apt</code> 包索引并安装使用 Kubernetes <code class="notranslate">apt</code> 仓库所需要的包：</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 三台机器都执行</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 三台机器都执行
 sudo apt-get update
-<span class="pl-c"><span class="pl-c">#</span> apt-transport-https 可能是一个虚拟包（dummy package）；如果是的话，你可以跳过安装这个包</span>
-sudo apt-get install -y apt-transport-https ca-certificates curl gpg</pre></div>
+# apt-transport-https 可能是一个虚拟包（dummy package）；如果是的话，你可以跳过安装这个包
+sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+</code></pre>
 <h3>4.2 公共签名密钥（1.32）</h3>
 <p>如果 <code class="notranslate">/etc/apt/keyrings</code> 目录不存在，则应在 curl 命令之前创建它，请阅读下面的注释。 <code class="notranslate">sudo mkdir -p -m 755 /etc/apt/keyrings</code></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 三台机器都执行</span>
-<span class="pl-c"><span class="pl-c">#</span> 如果 `/etc/apt/keyrings` 目录不存在，则应在 curl 命令之前创建它，请阅读下面的注释。</span>
-<span class="pl-c"><span class="pl-c">#</span> sudo mkdir -p -m 755 /etc/apt/keyrings</span>
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key <span class="pl-k">|</span> sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 三台机器都执行
+# 如果 `/etc/apt/keyrings` 目录不存在，则应在 curl 命令之前创建它，请阅读下面的注释。
+# sudo mkdir -p -m 755 /etc/apt/keyrings
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+</code></pre>
 <p>验证</p>
-<div class="highlight highlight-source-ruby"><pre class="notranslate"><span class="pl-en">root</span><span class="pl-c1">@k8smaster</span><span class="pl-pds">:~</span><span class="pl-c"># ls /etc/apt/keyrings/</span>
-<span class="pl-en">kubernetes</span>-<span class="pl-en">apt</span>-<span class="pl-en">keyring</span><span class="pl-kos">.</span><span class="pl-en">gpg</span></pre></div>
+<pre lang="ruby" class="notranslate"><code class="notranslate">root@k8smaster:~# ls /etc/apt/keyrings/
+kubernetes-apt-keyring.gpg
+</code></pre>
 <h3>4.3 准备源仓库</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 三台机器都执行</span>
-<span class="pl-c"><span class="pl-c">#</span> 此操作会覆盖 /etc/apt/sources.list.d/kubernetes.list 中现存的所有配置。</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">'</span>deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.32/deb/ /<span class="pl-pds">'</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/sources.list.d/kubernetes.list</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 三台机器都执行
+# 此操作会覆盖 /etc/apt/sources.list.d/kubernetes.list 中现存的所有配置。
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.32/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+</code></pre>
 <p>验证</p>
-<div class="highlight highlight-source-ruby"><pre class="notranslate"><span class="pl-en">root</span><span class="pl-c1">@k8smaster</span><span class="pl-pds">:~</span><span class="pl-c"># ls /etc/apt/sources.list.d/</span>
-<span class="pl-en">kubernetes</span><span class="pl-kos">.</span><span class="pl-en">list</span>  <span class="pl-en">ubuntu</span><span class="pl-kos">.</span><span class="pl-en">sources</span><span class="pl-kos">.</span><span class="pl-en">curtin</span><span class="pl-kos">.</span><span class="pl-en">orig</span>
-<span class="pl-en">ubuntu</span><span class="pl-kos">.</span><span class="pl-en">sources</span></pre></div>
+<pre lang="ruby" class="notranslate"><code class="notranslate">root@k8smaster:~# ls /etc/apt/sources.list.d/
+kubernetes.list  ubuntu.sources.curtin.orig
+ubuntu.sources
+</code></pre>
 <h4>查看软件依赖（非必看章节，可直接跳到4.4开始安装）</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">apt update
-apt-cache policy kubeadm</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">apt update
+apt-cache policy kubeadm
+</code></pre>
 <p>输出结果</p>
-<div class="highlight highlight-source-ruby"><pre class="notranslate"><span class="pl-en">root</span><span class="pl-c1">@k8smaster</span><span class="pl-pds">:~</span><span class="pl-c"># apt-cache policy kubeadm</span>
-<span class="pl-en">kubeadm</span>:
-  <span class="pl-en">Installed</span>: <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">2</span>-<span class="pl-c1">1.1</span>
-  <span class="pl-en">Candidate</span>: <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">2</span>-<span class="pl-c1">1.1</span>
-  <span class="pl-en">Version</span> <span class="pl-pds">table</span>:
- *** <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">2</span>-<span class="pl-c1">1.1</span> <span class="pl-c1">500</span>
-        <span class="pl-c1">500</span> <span class="pl-en">https</span><span class="pl-pds">:/</span>/<span class="pl-en">pkgs</span><span class="pl-kos">.</span><span class="pl-en">k8s</span><span class="pl-kos">.</span><span class="pl-en">io</span>/<span class="pl-pds">core</span>:<span class="pl-sr">/stable:/v</span><span class="pl-c1">1.32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span>
-        <span class="pl-c1">100</span> /<span class="pl-en">var</span>/<span class="pl-en">lib</span>/<span class="pl-en">dpkg</span>/<span class="pl-en">status</span>
-     <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-en"></span><span class="pl-c1">1</span>-<span class="pl-c1">1.1</span> <span class="pl-c1">500</span>
-        <span class="pl-c1">500</span> <span class="pl-en">https</span><span class="pl-pds">:/</span>/<span class="pl-en">pkgs</span><span class="pl-kos">.</span><span class="pl-en">k8s</span><span class="pl-kos">.</span><span class="pl-en">io</span>/<span class="pl-en">core</span>:/<span class="pl-en">stable</span>:/<span class="pl-en">v1</span><span class="pl-kos">.</span><span class="pl-c1">32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span>
-     <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-en"></span><span class="pl-c1">0</span>-<span class="pl-c1">1.1</span> <span class="pl-c1">500</span>
-        <span class="pl-c1">500</span> <span class="pl-en">https</span><span class="pl-pds">:/</span>/<span class="pl-en">pkgs</span><span class="pl-kos">.</span><span class="pl-en">k8s</span><span class="pl-kos">.</span><span class="pl-en">io</span>/<span class="pl-en">core</span>:/<span class="pl-en">stable</span>:/<span class="pl-en">v1</span><span class="pl-kos">.</span><span class="pl-c1">32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span></pre></div>
+<pre lang="ruby" class="notranslate"><code class="notranslate">root@k8smaster:~# apt-cache policy kubeadm
+kubeadm:
+  Installed: 1.32.2-1.1
+  Candidate: 1.32.2-1.1
+  Version table:
+ *** 1.32.2-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+        100 /var/lib/dpkg/status
+     1.32.1-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+     1.32.0-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+</code></pre>
 <h4>查看软件依赖树（非必看章节，可直接跳到4.4开始安装）</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">apt-cache showpkg kubeadm</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">apt-cache showpkg kubeadm
+</code></pre>
 <h4>查看软件版本（非必看章节，可直接跳到4.4开始安装）</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">apt-cache madison kubeadm</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">apt-cache madison kubeadm
+</code></pre>
 <p>输出结果</p>
-<div class="highlight highlight-source-ruby"><pre class="notranslate"><span class="pl-en">root</span><span class="pl-c1">@k8smaster</span><span class="pl-pds">:~</span><span class="pl-c"># apt-cache policy kubeadm</span>
-<span class="pl-en">kubeadm</span>:
-  <span class="pl-en">Installed</span>: <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">2</span>-<span class="pl-c1">1.1</span>
-  <span class="pl-en">Candidate</span>: <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">2</span>-<span class="pl-c1">1.1</span>
-  <span class="pl-en">Version</span> <span class="pl-pds">table</span>:
- *** <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">2</span>-<span class="pl-c1">1.1</span> <span class="pl-c1">500</span>
-        <span class="pl-c1">500</span> <span class="pl-en">https</span><span class="pl-pds">:/</span>/<span class="pl-en">pkgs</span><span class="pl-kos">.</span><span class="pl-en">k8s</span><span class="pl-kos">.</span><span class="pl-en">io</span>/<span class="pl-pds">core</span>:<span class="pl-sr">/stable:/v</span><span class="pl-c1">1.32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span>
-        <span class="pl-c1">100</span> /<span class="pl-en">var</span>/<span class="pl-en">lib</span>/<span class="pl-en">dpkg</span>/<span class="pl-en">status</span>
-     <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-en"></span><span class="pl-c1">1</span>-<span class="pl-c1">1.1</span> <span class="pl-c1">500</span>
-        <span class="pl-c1">500</span> <span class="pl-en">https</span><span class="pl-pds">:/</span>/<span class="pl-en">pkgs</span><span class="pl-kos">.</span><span class="pl-en">k8s</span><span class="pl-kos">.</span><span class="pl-en">io</span>/<span class="pl-en">core</span>:/<span class="pl-en">stable</span>:/<span class="pl-en">v1</span><span class="pl-kos">.</span><span class="pl-c1">32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span>
-     <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-en"></span><span class="pl-c1">0</span>-<span class="pl-c1">1.1</span> <span class="pl-c1">500</span>
-        <span class="pl-c1">500</span> <span class="pl-en">https</span><span class="pl-pds">:/</span>/<span class="pl-en">pkgs</span><span class="pl-kos">.</span><span class="pl-en">k8s</span><span class="pl-kos">.</span><span class="pl-en">io</span>/<span class="pl-en">core</span>:/<span class="pl-en">stable</span>:/<span class="pl-en">v1</span><span class="pl-kos">.</span><span class="pl-c1">32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span>
-<span class="pl-en">root</span><span class="pl-c1">@k8smaster</span><span class="pl-pds">:~</span><span class="pl-c"># apt-cache madison kubeadm</span>
-   <span class="pl-en">kubeadm</span> | <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">2</span>-<span class="pl-c1">1.1</span> | <span class="pl-en">https</span>:/<span class="pl-sr">/pkgs.k8s.io/core</span>:/<span class="pl-en">stable</span>:/<span class="pl-en">v1</span><span class="pl-kos">.</span><span class="pl-c1">32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span>
-   <span class="pl-en">kubeadm</span> | <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">1</span>-<span class="pl-c1">1.1</span> | <span class="pl-en">https</span>:/<span class="pl-sr">/pkgs.k8s.io/core</span>:/<span class="pl-en">stable</span>:/<span class="pl-en">v1</span><span class="pl-kos">.</span><span class="pl-c1">32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span>
-   <span class="pl-en">kubeadm</span> | <span class="pl-c1">1.32</span><span class="pl-kos">.</span><span class="pl-c1">0</span>-<span class="pl-c1">1.1</span> | <span class="pl-en">https</span>:/<span class="pl-sr">/pkgs.k8s.io/core</span>:/<span class="pl-en">stable</span>:/<span class="pl-en">v1</span><span class="pl-kos">.</span><span class="pl-c1">32</span>/<span class="pl-en">deb</span>  <span class="pl-v">Packages</span></pre></div>
+<pre lang="ruby" class="notranslate"><code class="notranslate">root@k8smaster:~# apt-cache policy kubeadm
+kubeadm:
+  Installed: 1.32.2-1.1
+  Candidate: 1.32.2-1.1
+  Version table:
+ *** 1.32.2-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+        100 /var/lib/dpkg/status
+     1.32.1-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+     1.32.0-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+root@k8smaster:~# apt-cache madison kubeadm
+   kubeadm | 1.32.2-1.1 | https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+   kubeadm | 1.32.1-1.1 | https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+   kubeadm | 1.32.0-1.1 | https://pkgs.k8s.io/core:/stable:/v1.32/deb  Packages
+</code></pre>
 <h3>4.4 安装</h3>
 <p><code class="notranslate">kubeadm kubectl kubelet</code>是安装k8s的工具。</p>
 <p>安装默认版本</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 三台机器都执行</span>
-sudo apt-get install -y kubelet kubeadm kubectl</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 三台机器都执行
+sudo apt-get install -y kubelet kubeadm kubectl
+</code></pre>
 <blockquote>
 <p>参考：安装指定版本 比如，当前版本是1.32.2，但是我想安装<code class="notranslate">1.31.0-1.1</code>版本，可以使用如下命令 sudo apt-get install -y kubelet=1.31.0-1.1 kubeadm=1.31.0-1.1 kubectl=1.31.0-1.1</p>
 </blockquote>
 <h4>锁定版本</h4>
 <p>为了防止自动更新</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 三台机器都执行</span>
-apt-mark hold kubelet kubeadm kubectl</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 三台机器都执行
+apt-mark hold kubelet kubeadm kubectl
+</code></pre>
 <p>如果想升级版本，可以解锁</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">apt-mark unhold kubelet kubeadm kubectl</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">apt-mark unhold kubelet kubeadm kubectl
+</code></pre>
 <h3>4.5 配置kubelet</h3>
 <p>进入文件kubelet，1.30版本之后都是在 <code class="notranslate">/etc/default/kubelet</code>，之前字啊 <code class="notranslate">/etc/sysconfig/kubelet</code></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 三台机器都执行</span>
-vim /etc/default/kubelet</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 三台机器都执行
+vim /etc/default/kubelet
+</code></pre>
 <p>添加为如下配置，配置cgroup管理</p>
-<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-mh"># <span class="pl-en">三台机器都执行</span></span>
+<pre lang="markdown" class="notranslate"><code class="notranslate"># 三台机器都执行
 
-KUBELET_EXTRA_ARGS="--cgroup-driver=systemd"</pre></div>
+KUBELET_EXTRA_ARGS="--cgroup-driver=systemd"
+</code></pre>
 <p>设置开机自启动</p>
 <p><strong>注意：</strong> 这里只是设置开机启动，但是并没有启动 <code class="notranslate">kubelet</code>。请不要在此刻启动kubelet。那什么时候启动呢？等kubeadm init 的时候会自动带起来 <code class="notranslate">kubelet</code></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 三台机器都执行</span>
-systemctl <span class="pl-c1">enable</span> kubelet</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 三台机器都执行
+systemctl enable kubelet
+</code></pre>
 <h3>4.6 初始化集群</h3>
 <p><strong>初始化集群的操作，请在master上操作，加入集群的命令请在worker节点操作。命令会详细说明</strong></p>
 <h4>4.6.1 规划集群网段</h4>
@@ -475,7 +525,7 @@ systemctl <span class="pl-c1">enable</span> kubelet</pre></div>
 </ul>
 <h4>4.6.2 执行kubeadm init命令</h4>
 <p>执行kubeadm来初始化集群，注意不要完全抄如下命令，请自行更改参数值。下面有参数释义。</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> master节点执行</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># master节点执行
 kubeadm init  \
 --kubernetes-version=1.32.2  \
 --control-plane-endpoint=k8smaster  \
@@ -485,7 +535,8 @@ kubeadm init  \
 --image-repository=registry.aliyuncs.com/google_containers   \
 --cri-socket=unix:///var/run/cri-dockerd.sock  \
 --upload-certs   \
---v=9</pre></div>
+--v=9
+</code></pre>
 <p>参数释义：</p>
 <ul>
 <li>kubernetes-version：指定k8s的版本，我这里是1.32.2，你的也许是1.31.1-1.1等</li>
@@ -503,89 +554,106 @@ kubeadm init  \
 </blockquote>
 <p>输出中有两段非常重要的命令（请注意，不要copy我的命令1、命令2.请使用你自己控制台输出的命令）</p>
 <p>命令1：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> master节点执行</span>
-mkdir -p <span class="pl-smi">$HOME</span>/.kube
-sudo cp -i /etc/kubernetes/admin.conf <span class="pl-smi">$HOME</span>/.kube/config
-sudo chown <span class="pl-s"><span class="pl-pds">$(</span>id -u<span class="pl-pds">)</span></span>:<span class="pl-s"><span class="pl-pds">$(</span>id -g<span class="pl-pds">)</span></span> <span class="pl-smi">$HOME</span>/.kube/config</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># master节点执行
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+</code></pre>
 <p>命令2：命令2的意思是使当前节点加入k8s集群。<strong>其中cri-socket是指定容器运行时，如果你是containerd，可以不用写该参数。</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 其余worker节点执行</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 其余worker节点执行
 kubeadm join k8smaster:6443 --token xz5yda.n039y3u3vhr7r79e \
 	--discovery-token-ca-cert-hash sha256:a352ce9721a4ff2cec99275309c2373cbd9815ba36193b957871c0b09862d6c6 \
-   --cri-socket=unix:///var/run/cri-dockerd.sock</pre></div>
+   --cri-socket=unix:///var/run/cri-dockerd.sock
+</code></pre>
 <p>请把命令1在master节点执行。命令2分别在其他的worker节点执行</p>
 <p>然后执行 <code class="notranslate">kubectl get nodes</code>命令就可以看到三台机器都在同一个集群了。</p>
-<div class="highlight highlight-source-sql"><pre class="notranslate">root@k8smaster:~<span class="pl-c"><span class="pl-c">#</span> kubectl get nodes</span>
+<pre lang="sql" class="notranslate"><code class="notranslate">root@k8smaster:~# kubectl get nodes
 NAME        STATUS      ROLES           AGE   VERSION
-k8smaster   NotReady    control<span class="pl-k">-</span>plane   15h   <span class="pl-c1">v1</span>.<span class="pl-c1">32</span>.<span class="pl-c1">2</span>
-k8snode1    NotReady    <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>          15h   <span class="pl-c1">v1</span>.<span class="pl-c1">32</span>.<span class="pl-c1">2</span>
-k8snode2    NotReady    <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>          15h   <span class="pl-c1">v1</span>.<span class="pl-c1">32</span>.<span class="pl-c1">2</span></pre></div>
+k8smaster   NotReady    control-plane   15h   v1.32.2
+k8snode1    NotReady    &lt;none&gt;          15h   v1.32.2
+k8snode2    NotReady    &lt;none&gt;          15h   v1.32.2
+</code></pre>
 <p>但是节点都还是<code class="notranslate">NoteReady</code>状态，接下来我们来配置Pod网络，让集群变成<code class="notranslate">Ready</code>状态。需要使用calico组件完成</p>
 <h3>4.7 安装calico</h3>
 <p><strong>4.7 章节的命令，请在master上操作</strong></p>
 <h4>4.7.1 安装</h4>
 <p>直接copy官网的第一步命令，在master节点上安装</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/tigera-operator.yaml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/tigera-operator.yaml
+</code></pre>
 <h4>4.7.2 下载配置文件</h4>
 <p>不能直接按照官网的第二步操作 官网第二步为：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> master执行</span>
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/custom-resources.yaml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># master执行
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/custom-resources.yaml
+</code></pre>
 <p>应当先下载里面的配置文件，我们去修改配置文件</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> master执行</span>
-wget  https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/custom-resources.yaml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># master执行
+wget  https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/custom-resources.yaml
+</code></pre>
 <h4>4.7.3 编辑配置文件修改pod网段</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> master执行</span>
-vim custom-resources.yaml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># master执行
+vim custom-resources.yaml
+</code></pre>
 <p>修改其中的网段为之前规划好的pod网段<code class="notranslate">10.244.0.0/16</code>（4.6.1规划的，可以回去看一看）</p>
 <h4>4.7.4 运行calico</h4>
 <p>使用create而不是apply</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> master节点执行</span>
-kubectl create -f custom-resources.yaml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># master节点执行
+kubectl create -f custom-resources.yaml
+</code></pre>
 <p>如果安装过程中由于网络或其他问题，安装失败，想删除资源，可以使用。一般只要是镜像源配置对了就不会失败</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> master节点执行</span>
-kubectl delete -f custom-resources.yaml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># master节点执行
+kubectl delete -f custom-resources.yaml
+</code></pre>
 <p>检查calico是否运行成功</p>
 <p>执行如下命令，可以看到命名空间 <code class="notranslate">calico-system</code> 下正在运行的容器</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">kubectl get pod -n calico-system</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">kubectl get pod -n calico-system
+</code></pre>
 <p>使用<code class="notranslate">watch</code>命令可以持续监视pod状态</p>
-<div class="highlight highlight-source-sql"><pre class="notranslate">watch kubectl get pod <span class="pl-k">-</span>n calico<span class="pl-k">-</span>system</pre></div>
+<pre lang="sql" class="notranslate"><code class="notranslate">watch kubectl get pod -n calico-system
+</code></pre>
 <p>所有STATUS=Running表示运行成功</p>
-<div class="highlight highlight-source-sql"><pre class="notranslate">NAME                                       READY   STATUS    RESTARTS   AGE
-calico<span class="pl-k">-</span>kube<span class="pl-k">-</span>controllers<span class="pl-k">-</span>676b574787<span class="pl-k">-</span>jjgj2   <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          15h
-calico<span class="pl-k">-</span>node<span class="pl-k">-</span>j7ggr                          <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          15h
-calico<span class="pl-k">-</span>node<span class="pl-k">-</span>pzwk7                          <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          15h
-calico<span class="pl-k">-</span>node<span class="pl-k">-</span>qxgt6                          <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          15h
-calico<span class="pl-k">-</span>typha<span class="pl-k">-</span>6fb6b7cc5c<span class="pl-k">-</span>vkrcd              <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          15h
-calico<span class="pl-k">-</span>typha<span class="pl-k">-</span>6fb6b7cc5c<span class="pl-k">-</span>vtnrl              <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          15h
-csi<span class="pl-k">-</span>node<span class="pl-k">-</span>driver<span class="pl-k">-</span>78dq8                      <span class="pl-c1">2</span><span class="pl-k">/</span><span class="pl-c1">2</span>     Running   <span class="pl-c1">0</span>          15h
-csi<span class="pl-k">-</span>node<span class="pl-k">-</span>driver<span class="pl-k">-</span>w49l8                      <span class="pl-c1">2</span><span class="pl-k">/</span><span class="pl-c1">2</span>     Running   <span class="pl-c1">0</span>          15h
-csi<span class="pl-k">-</span>node<span class="pl-k">-</span>driver<span class="pl-k">-</span>zx9d2                      <span class="pl-c1">2</span><span class="pl-k">/</span><span class="pl-c1">2</span>     Running   <span class="pl-c1">0</span>          15h</pre></div>
+<pre lang="sql" class="notranslate"><code class="notranslate">NAME                                       READY   STATUS    RESTARTS   AGE
+calico-kube-controllers-676b574787-jjgj2   1/1     Running   0          15h
+calico-node-j7ggr                          1/1     Running   0          15h
+calico-node-pzwk7                          1/1     Running   0          15h
+calico-node-qxgt6                          1/1     Running   0          15h
+calico-typha-6fb6b7cc5c-vkrcd              1/1     Running   0          15h
+calico-typha-6fb6b7cc5c-vtnrl              1/1     Running   0          15h
+csi-node-driver-78dq8                      2/2     Running   0          15h
+csi-node-driver-w49l8                      2/2     Running   0          15h
+csi-node-driver-zx9d2                      2/2     Running   0          15h
+</code></pre>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e41536099b15d19a62e9a5965ae9557bb06234df29c9e20724578aa929cdca42/68747470733a2f2f7069632e6d796c612e65752e6f72672f66696c652f313736303531323734323233315f74656d70736e69702e706e67"><img src="https://camo.githubusercontent.com/e41536099b15d19a62e9a5965ae9557bb06234df29c9e20724578aa929cdca42/68747470733a2f2f7069632e6d796c612e65752e6f72672f66696c652f313736303531323734323233315f74656d70736e69702e706e67" alt="tempsnip.png" data-canonical-src="https://pic.myla.eu.org/file/1760512742231_tempsnip.png" style="max-width: 100%;"></a><br>
 此刻再次查看node状态，就会是Ready了</p>
-<div class="highlight highlight-source-sql"><pre class="notranslate">$ kubectl get nodes
+<pre lang="sql" class="notranslate"><code class="notranslate">$ kubectl get nodes
 NAME        STATUS   ROLES           AGE   VERSION
-k8smaster   Ready    control<span class="pl-k">-</span>plane   15h   <span class="pl-c1">v1</span>.<span class="pl-c1">32</span>.<span class="pl-c1">2</span>
-k8snode1    Ready    <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>          15h   <span class="pl-c1">v1</span>.<span class="pl-c1">32</span>.<span class="pl-c1">2</span>
-k8snode2    Ready    <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>          15h   <span class="pl-c1">v1</span>.<span class="pl-c1">32</span>.<span class="pl-c1">2</span></pre></div>
+k8smaster   Ready    control-plane   15h   v1.32.2
+k8snode1    Ready    &lt;none&gt;          15h   v1.32.2
+k8snode2    Ready    &lt;none&gt;          15h   v1.32.2
+</code></pre>
 <p>至此，k8s集群就安装好了！！🎉🎉🎉🎉接下来可以安装一个nginx检验集群了</p>
 <h4>4.7.5 calico问题排查(安装成功请忽略本节）</h4>
 <p>pod运行状态如下： 执行如下命令，可以看到命名空间 <code class="notranslate">calico-system</code> 下正在运行的容器</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">kubectl get pod -n calico-system</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">kubectl get pod -n calico-system
+</code></pre>
 <p>使用<code class="notranslate">watch</code>命令可以持续监视pod状态</p>
-<div class="highlight highlight-source-sql"><pre class="notranslate">watch kubectl get pod <span class="pl-k">-</span>n calico<span class="pl-k">-</span>system</pre></div>
+<pre lang="sql" class="notranslate"><code class="notranslate">watch kubectl get pod -n calico-system
+</code></pre>
 <p>pod运行状态如下：</p>
-<div class="highlight highlight-source-css-scss"><pre class="notranslate">root@k8smaster:~# kubectl get pod -n calico-system
+<pre lang="scss" class="notranslate"><code class="notranslate">root@k8smaster:~# kubectl get pod -n calico-system
 NAME                                       READY   STATUS              RESTARTS   AGE
-<span class="pl-ent">calico-kube-controllers-7cdcb4d576-4c6g5</span>   0/1     Pending             0          32s
-<span class="pl-ent">calico-node-68kl9</span>                          0/1     Init:0/2            0          32s
-<span class="pl-ent">calico-node-mpzvq</span>                          0/1     Init:0/2            0          32s
-<span class="pl-ent">calico-node-xnwgb</span>                          0/1     Init:0/2            0          32s
-<span class="pl-ent">calico-typha-65c7654fbf-vps5z</span>              0/1     ContainerCreating   0          31s
-<span class="pl-ent">calico-typha-65c7654fbf-wnc2s</span>              0/1     ContainerCreating   0          32s
-<span class="pl-ent">csi-node-driver-7jqk8</span>                      0/2     ContainerCreating   0          32s
-<span class="pl-ent">csi-node-driver-rsvfk</span>                      0/2     ContainerCreating   0          32s
-<span class="pl-ent">csi-node-driver-xsx7s</span>                      0/2     ContainerCreating   0          32s</pre></div>
+calico-kube-controllers-7cdcb4d576-4c6g5   0/1     Pending             0          32s
+calico-node-68kl9                          0/1     Init:0/2            0          32s
+calico-node-mpzvq                          0/1     Init:0/2            0          32s
+calico-node-xnwgb                          0/1     Init:0/2            0          32s
+calico-typha-65c7654fbf-vps5z              0/1     ContainerCreating   0          31s
+calico-typha-65c7654fbf-wnc2s              0/1     ContainerCreating   0          32s
+csi-node-driver-7jqk8                      0/2     ContainerCreating   0          32s
+csi-node-driver-rsvfk                      0/2     ContainerCreating   0          32s
+csi-node-driver-xsx7s                      0/2     ContainerCreating   0          32s
+</code></pre>
 <p>如果出现问题，可以通过如下命令查看报错信息，其中 <code class="notranslate">calico-node-pdf78</code> 为上面查看的pod名称</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">kubectl describe pod calico-node-pdf78  -n calico-system</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">kubectl describe pod calico-node-pdf78  -n calico-system
+</code></pre>
 <p>监控输出如下</p>
 <pre class="notranslate"><code class="notranslate">Tolerations:                 :NoSchedule op=Exists
                              :NoExecute op=Exists
@@ -607,57 +675,61 @@ Events:
 <h2>五、检验k8s集群</h2>
 <h3>5.1 编写资源文件</h3>
 <p>安装一个nginx服务检验集群的可用性。首先在编写一个<code class="notranslate">～/nginx.yaml</code>资源文件</p>
-<div class="highlight highlight-source-yaml"><pre class="notranslate">---
-<span class="pl-ent">apiVersion</span>: <span class="pl-s">apps/v1</span>
-<span class="pl-ent">kind</span>: <span class="pl-s">Deployment</span>
-<span class="pl-ent">metadata</span>:
-  <span class="pl-ent">name</span>: <span class="pl-s">nginxweb</span>
-  <span class="pl-ent">annotations</span>:
-    <span class="pl-ent">abc</span>: <span class="pl-s">test</span>
-<span class="pl-ent">spec</span>:
-  <span class="pl-ent">selector</span>:
-    <span class="pl-ent">matchLabels</span>:
-      <span class="pl-ent">app</span>: <span class="pl-s">nginxweb1</span>
-  <span class="pl-ent">replicas</span>: <span class="pl-c1">2</span>
-  <span class="pl-ent">template</span>:
-    <span class="pl-ent">metadata</span>:
-      <span class="pl-ent">labels</span>:
-        <span class="pl-ent">app</span>: <span class="pl-s">nginxweb1</span>
-    <span class="pl-ent">spec</span>:
-      <span class="pl-ent">containers</span>:
-        - <span class="pl-ent">name</span>: <span class="pl-s">nginxwebc</span>
-          <span class="pl-ent">image</span>: <span class="pl-s">nginx:latest</span>
-          <span class="pl-ent">imagePullPolicy</span>: <span class="pl-s">IfNotPresent</span>
-          <span class="pl-ent">ports</span>:
-            - <span class="pl-ent">containerPort</span>: <span class="pl-c1">80</span>
+<pre lang="yaml" class="notranslate"><code class="notranslate">---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginxweb
+  annotations:
+    abc: test
+spec:
+  selector:
+    matchLabels:
+      app: nginxweb1
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: nginxweb1
+    spec:
+      containers:
+        - name: nginxwebc
+          image: nginx:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
 ---
-<span class="pl-ent">apiVersion</span>: <span class="pl-c1">v1</span>
-<span class="pl-ent">kind</span>: <span class="pl-s">Service</span>
-<span class="pl-ent">metadata</span>:
-  <span class="pl-ent">name</span>: <span class="pl-s">nginxweb-service</span>
-<span class="pl-ent">spec</span>:
-  <span class="pl-ent">externalTrafficPolicy</span>: <span class="pl-s">Cluster</span>
-  <span class="pl-ent">selector</span>:
-    <span class="pl-ent">app</span>: <span class="pl-s">nginxweb1</span>
-  <span class="pl-ent">ports</span>:
-    - <span class="pl-ent">protocol</span>: <span class="pl-s">TCP</span>
-      <span class="pl-ent">port</span>: <span class="pl-c1">80</span>
-      <span class="pl-ent">targetPort</span>: <span class="pl-c1">80</span>
-      <span class="pl-ent">nodePort</span>: <span class="pl-c1">30180</span>
-  <span class="pl-ent">type</span>: <span class="pl-s">NodePort</span></pre></div>
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginxweb-service
+spec:
+  externalTrafficPolicy: Cluster
+  selector:
+    app: nginxweb1
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      nodePort: 30180
+  type: NodePort
+</code></pre>
 <h3>5.2 运行资源</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">kubectl create -f nginx.yaml</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">kubectl create -f nginx.yaml
+</code></pre>
 <h3>5.3 查看资源状态</h3>
 <p>查看service状态</p>
-<div class="highlight highlight-source-sql"><pre class="notranslate">root@k8smaster:~<span class="pl-c"><span class="pl-c">#</span> kubectl get service</span>
-NAME               TYPE        CLUSTER<span class="pl-k">-</span>IP      EXTERNAL<span class="pl-k">-</span>IP   PORT(S)        AGE
-kubernetes         ClusterIP   <span class="pl-c1">10</span>.<span class="pl-c1">96</span>.<span class="pl-c1">0</span>.<span class="pl-c1">1</span>       <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>        <span class="pl-c1">443</span><span class="pl-k">/</span>TCP        15h
-nginxweb<span class="pl-k">-</span>service   NodePort    <span class="pl-c1">10</span>.<span class="pl-c1">111</span>.<span class="pl-c1">233</span>.<span class="pl-c1">14</span>   <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>        <span class="pl-c1">80</span>:<span class="pl-c1">30180</span><span class="pl-k">/</span>TCP   15h</pre></div>
+<pre lang="sql" class="notranslate"><code class="notranslate">root@k8smaster:~# kubectl get service
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+kubernetes         ClusterIP   10.96.0.1       &lt;none&gt;        443/TCP        15h
+nginxweb-service   NodePort    10.111.233.14   &lt;none&gt;        80:30180/TCP   15h
+</code></pre>
 <p>查看pod状态</p>
-<div class="highlight highlight-source-sql"><pre class="notranslate">root@k8smaster:~<span class="pl-c"><span class="pl-c">#</span> kubectl get pod -o wide</span>
+<pre lang="sql" class="notranslate"><code class="notranslate">root@k8smaster:~# kubectl get pod -o wide
 NAME                       READY   STATUS    RESTARTS   AGE   IP               NODE       NOMINATED NODE   READINESS GATES
-nginxweb<span class="pl-k">-</span>b6795994c<span class="pl-k">-</span>8267f   <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          16h   <span class="pl-c1">10</span>.<span class="pl-c1">244</span>.<span class="pl-c1">185</span>.<span class="pl-c1">199</span>   k8snode2   <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>           <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>
-nginxweb<span class="pl-k">-</span>b6795994c<span class="pl-k">-</span>9nz5s   <span class="pl-c1">1</span><span class="pl-k">/</span><span class="pl-c1">1</span>     Running   <span class="pl-c1">0</span>          16h   <span class="pl-c1">10</span>.<span class="pl-c1">244</span>.<span class="pl-c1">249</span>.<span class="pl-c1">2</span>     k8snode1   <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span>           <span class="pl-k">&lt;</span>none<span class="pl-k">&gt;</span></pre></div>
+nginxweb-b6795994c-8267f   1/1     Running   0          16h   10.244.185.199   k8snode2   &lt;none&gt;           &lt;none&gt;
+nginxweb-b6795994c-9nz5s   1/1     Running   0          16h   10.244.249.2     k8snode1   &lt;none&gt;           &lt;none&gt;
+</code></pre>
 <h3>5.4 访问nginx页面</h3>
 <h4>5.4.1 集群内部网络访问，在任意一台集群机器上执行</h4>
 <pre class="notranslate"><code class="notranslate">curl 10.244.249.2
@@ -679,23 +751,27 @@ nginxweb<span class="pl-k">-</span>b6795994c<span class="pl-k">-</span>9nz5s   <
 <ol>
 <li>
 <p>**<em>所有节点</em>**执行reset命令</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">kubeadm reset</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">kubeadm reset
+</code></pre>
 </li>
 <li>
 <p><strong>master</strong>节点执行如下命令</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">rm -rf /root/.kube
+<pre lang="bash" class="notranslate"><code class="notranslate">rm -rf /root/.kube
 rm -rf /etc/cni/net.d
-rm -rf /etc/kubernetes/<span class="pl-k">*</span></pre></div>
+rm -rf /etc/kubernetes/*
+</code></pre>
 </li>
 <li>
 <p><strong>worker</strong>节点执行如下命令</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">rm -rf /root/.kube
+<pre lang="bash" class="notranslate"><code class="notranslate">rm -rf /root/.kube
 rm -rf /etc/cni/net.d
-rm -rf /etc/kubernetes/<span class="pl-k">*</span></pre></div>
+rm -rf /etc/kubernetes/*
+</code></pre>
 </li>
 <li>
 <p>重启docker或containerd服务（你安装的什么运行时就重启什么运行时）</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">systemctl restart docker</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">systemctl restart docker
+</code></pre>
 </li>
 <li>
 <p>按照4.5～4.7章节重新执行<code class="notranslate">kubeadm init</code>即可</p>
