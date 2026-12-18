@@ -603,7 +603,7 @@ echo 'CPU: $cpu | Memory: $mem | Disk: $disk'
 <meta property="og:url" content="https://bbs.017121.xyz/post/65.html">
 <meta property="og:image" content="/img/123.png">
 <title>常见的Shell脚本</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -627,17 +627,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     body {padding: 8px;}
     .postTitle{font-size:24px;}
 }
-.copy-feedback {
-    display: none;
-    position: absolute;
-    top: 10px;
-    right: 50px;
-    color: var(--color-fg-on-emphasis);
-    background-color: var(--color-fg-muted);
-    border-radius: 3px;
-    padding: 5px 8px;
-    font-size: 12px;
-}
+
 </style>
 <style>/* 基础Body样式 */ body { min-width: 200px; max-width: 920px; margin: 20px auto; padding: 45px; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji; color: #595959; font-size: 16px; line-height: 1.8em; background-color: rgba(255,255,255,0.9); word-wrap: break-word; } /* 暗黑模式适配 */ html[data-color-mode='dark'] body { background-color: #0d1117 !important; color: #c9d1d9 !important; } html[data-color-mode='dark'] { background-color: #0d1117 !important; } /* 元素样式优化 */ blockquote { margin-left: 0; background-color: #ebf4ff; border-color: #7f9cf5; padding-top: .5rem; padding-bottom: .5rem; color: #667eea; } strong { color: #5a67d8; } code, a { color: #5a67d8; } a { border-color: #667eea; border-bottom: 0; } code { background-color: #ebf4ff; } blockquote, details, dl, ol, p, pre, table, ul { margin-bottom: 1rem; } ol { list-style: decimal; } ul { list-style: disc; } ol, ul { padding-left: 2em; } h1, h2 { border-color: #5a67d8; border-style: solid; border-top-width: 0; border-right-width: 0; font-weight: 500; padding-top: .25rem; padding-bottom: .25rem; padding-left: .75rem; } h1 { border-bottom: 0 !important; border-left-width: 0; } h2 { border-bottom: 1px solid #eaecef !important; border-left-width: 6px; } h1, h2, h3, h4, h5, h6 { margin-bottom: 16px; line-height: 1.25; } blockquote { padding-top: .5rem; padding-bottom: .5rem; padding-left: 1rem; padding-right: .5rem; border-left: .25em solid; } blockquote>:last-child { margin-bottom: 0; } blockquote>:first-child { margin-top: 0; } strong { font-weight: 700; } strong::before { content: '「'; } strong::after { content: '」'; } code, a { font-weight: 500; } code, a { font-size: unset; } a { text-decoration: none; } .footnote-ref { border-width: 0; } code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; } pre>code { font-weight: 400; color: unset; line-height: 1.6; } picture img { border-radius: 6px; display: block; margin: 10px 0; object-fit: contain; box-shadow: 2px 4px 7px #999; } img { max-width: 100%; display: block; margin: 10px 0; object-fit: contain; border-radius: 6px; box-shadow: 2px 4px 7px #999; } picture { display: flex; flex-direction: column; align-items: flex-start; margin-top: 6px; margin-bottom: 6px; } pre, pre code[class*="language-"] { display: block; overflow-x: auto; padding: 0; } pre code[class*="language-"] { padding: 12px; padding-top: 6px; } .svg-markmap-box { min-height: 20rem; width: 100%; } .footnotes { padding-top: .5rem; padding-bottom: .5rem; } code[class*="language-"], pre[class*="language-"] { color: #f8f8f2; background: none; text-shadow: 0 1px rgba(0, 0, 0, .3); font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace; font-size: 1em; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; word-wrap: normal; line-height: 1.5; -moz-tab-size: 4; -o-tab-size: 4; tab-size: 4; -webkit-hyphens: none; -moz-hyphens: none; -ms-hyphens: none; hyphens: none; } /* 代码块修复 */ pre[class*="language-"] { padding: 1em; margin: .5em 0; overflow-x: auto; overflow-y: hidden; border-radius: 6px; } :not(pre)>code[class*="language-"], pre[class*="language-"] { background: #272822; } :not(pre)>code[class*="language-"] { padding: .1em; border-radius: .3em; white-space: normal; } .token.comment, .token.prolog, .token.doctype, .token.cdata { color: #8292a2; } .token.punctuation { color: #f8f8f2; } .token.namespace { opacity: .7; } .token.property, .token.tag, .token.constant, .token.symbol, .token.deleted { color: #f92672; } .token.boolean, .token.number { color: #ae81ff; } .token.selector, .token.attr-name, .token.string, .token.char,.token.builtin, .token.inserted { color: #a6e22e; } .token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string, .token.variable { color: #f8f8f2; } .token.atrule, .token.attr-value, .token.function, .token.class-name { color: #e6db74; } .token.keyword { color: #66d9ef; } .token.regex, .token.important { color: #fd971f; } .token.important, .token.bold { font-weight: 700; } .token.italic { font-style: italic; } .token.entity { cursor: help; } h3 { padding-left: .75rem; border-left: 4px solid #5a67d8; } /* 移动端适配：屏幕小于600px时减小内边距 */ @media (max-width: 600px) { body { padding: 8px !important; } } </style>
 
@@ -672,12 +662,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/5a24040f21661e3c1041d1fee93b4a36081f99d9495a36c34d126fa6375142c6/68747470733a2f2f7069632e6d796c612e65752e6f72672f66696c652f313734373632323236323037365f696d6167652e706e67"><img src="https://camo.githubusercontent.com/5a24040f21661e3c1041d1fee93b4a36081f99d9495a36c34d126fa6375142c6/68747470733a2f2f7069632e6d796c612e65752e6f72672f66696c652f313734373632323236323037365f696d6167652e706e67" alt="image.png" data-canonical-src="https://pic.myla.eu.org/file/1747622262076_image.png" style="max-width: 100%;"></a></p>
 <h1>简单实用的Shell脚本示例及解释</h1>
 <h2>1. 欢迎脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 简单的欢迎脚本</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 简单的欢迎脚本
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>请输入你的名字:<span class="pl-pds">"</span></span>
-<span class="pl-c1">read</span> name
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>你好, <span class="pl-smi">$name</span>! 欢迎使用Shell脚本!<span class="pl-pds">"</span></span></pre></div>
+echo "请输入你的名字:"
+read name
+echo "你好, $name! 欢迎使用Shell脚本!"
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">#!/bin/bash</code> - 指定使用bash shell执行此脚本</li>
@@ -687,16 +678,17 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <li><code class="notranslate">$name</code> - 使用变量<code class="notranslate">name</code>的值</li>
 </ul>
 <h2>2. 计算器脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 简单的加法计算器</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 简单的加法计算器
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>请输入第一个数字:<span class="pl-pds">"</span></span>
-<span class="pl-c1">read</span> num1
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>请输入第二个数字:<span class="pl-pds">"</span></span>
-<span class="pl-c1">read</span> num2
+echo "请输入第一个数字:"
+read num1
+echo "请输入第二个数字:"
+read num2
 
-sum=<span class="pl-s"><span class="pl-pds">$((</span>num<span class="pl-c1">1</span> <span class="pl-k">+</span> num<span class="pl-c1">2</span><span class="pl-pds">))</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>两数之和是: <span class="pl-smi">$sum</span><span class="pl-pds">"</span></span></pre></div>
+sum=$((num1 + num2))
+echo "两数之和是: $sum"
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">read num1</code> - 读取用户输入的第一个数字</li>
@@ -704,17 +696,18 @@ sum=<span class="pl-s"><span class="pl-pds">$((</span>num<span class="pl-c1">1</
 <li><code class="notranslate">sum=$((num1 + num2))</code> - 计算两个数字的和并赋值给变量sum</li>
 </ul>
 <h2>3. 文件检查脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 检查文件是否存在</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 检查文件是否存在
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>请输入要检查的文件路径:<span class="pl-pds">"</span></span>
-<span class="pl-c1">read</span> filepath
+echo "请输入要检查的文件路径:"
+read filepath
 
-<span class="pl-k">if</span> [ <span class="pl-k">-f</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$filepath</span><span class="pl-pds">"</span></span> ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>文件 <span class="pl-smi">$filepath</span> 存在!<span class="pl-pds">"</span></span>
-<span class="pl-k">else</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>文件 <span class="pl-smi">$filepath</span> 不存在!<span class="pl-pds">"</span></span>
-<span class="pl-k">fi</span></pre></div>
+if [ -f "$filepath" ]; then
+    echo "文件 $filepath 存在!"
+else
+    echo "文件 $filepath 不存在!"
+fi
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">if [ -f "$filepath" ]</code> - 检查文件是否存在
@@ -727,24 +720,26 @@ sum=<span class="pl-s"><span class="pl-pds">$((</span>num<span class="pl-c1">1</
 <li><code class="notranslate">fi</code> - if语句结束</li>
 </ul>
 <h2>4. 当前目录文件列表</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 显示当前目录下的文件</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 显示当前目录下的文件
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>当前目录下的文件和文件夹:<span class="pl-pds">"</span></span>
-ls</pre></div>
+echo "当前目录下的文件和文件夹:"
+ls
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">ls</code> - 列出当前目录下的文件和文件夹</li>
 </ul>
 <h2>5. 系统时间显示</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 显示当前日期和时间</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 显示当前日期和时间
 
-current_date=<span class="pl-s"><span class="pl-pds">$(</span>date +<span class="pl-s"><span class="pl-pds">"</span>%Y-%m-%d<span class="pl-pds">"</span></span><span class="pl-pds">)</span></span>
-current_time=<span class="pl-s"><span class="pl-pds">$(</span>date +<span class="pl-s"><span class="pl-pds">"</span>%H:%M:%S<span class="pl-pds">"</span></span><span class="pl-pds">)</span></span>
+current_date=$(date +"%Y-%m-%d")
+current_time=$(date +"%H:%M:%S")
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>今天是: <span class="pl-smi">$current_date</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>现在时间是: <span class="pl-smi">$current_time</span><span class="pl-pds">"</span></span></pre></div>
+echo "今天是: $current_date"
+echo "现在时间是: $current_time"
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">date +"%Y-%m-%d"</code> - 以年-月-日格式显示日期</li>
@@ -752,13 +747,14 @@ current_time=<span class="pl-s"><span class="pl-pds">$(</span>date +<span class=
 <li><code class="notranslate">$( )</code> - 执行括号内的命令并将结果赋值给变量</li>
 </ul>
 <h2>6. 简单的循环示例</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 打印数字1到5</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 打印数字1到5
 
-<span class="pl-k">for</span> <span class="pl-smi">i</span> <span class="pl-k">in</span> 1 2 3 4 5
-<span class="pl-k">do</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>数字: <span class="pl-smi">$i</span><span class="pl-pds">"</span></span>
-<span class="pl-k">done</span></pre></div>
+for i in 1 2 3 4 5
+do
+    echo "数字: $i"
+done
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">for i in 1 2 3 4 5</code> - 循环5次，i的值依次为1到5</li>
@@ -769,28 +765,31 @@ current_time=<span class="pl-s"><span class="pl-pds">$(</span>date +<span class=
 <ol>
 <li>将代码保存为<code class="notranslate">.sh</code>文件，例如<code class="notranslate">welcome.sh</code></li>
 <li>给脚本执行权限：
-<div class="highlight highlight-source-shell"><pre class="notranslate">chmod +x welcome.sh</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">chmod +x welcome.sh
+</code></pre>
 </li>
 <li>运行脚本：
-<div class="highlight highlight-source-shell"><pre class="notranslate">./welcome.sh</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">./welcome.sh
+</code></pre>
 </li>
 </ol>
 <h1>shell脚本进阶</h1>
 <h2>1. 系统信息检查脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 这是一个显示系统信息的脚本</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 这是一个显示系统信息的脚本
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>===== 系统信息 =====<span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>当前用户: <span class="pl-s"><span class="pl-pds">$(</span>whoami<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>主机名: <span class="pl-s"><span class="pl-pds">$(</span>hostname<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>===== 系统时间 =====<span class="pl-pds">"</span></span>
+echo "===== 系统信息 ====="
+echo "当前用户: $(whoami)"
+echo "主机名: $(hostname)"
+echo "===== 系统时间 ====="
 date
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>===== 系统运行时间 =====<span class="pl-pds">"</span></span>
+echo "===== 系统运行时间 ====="
 uptime
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>===== 磁盘使用情况 =====<span class="pl-pds">"</span></span>
+echo "===== 磁盘使用情况 ====="
 df -h
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>===== 内存使用情况 =====<span class="pl-pds">"</span></span>
-free -m</pre></div>
+echo "===== 内存使用情况 ====="
+free -m
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">#!/bin/bash</code>：指定使用bash shell执行此脚本</li>
@@ -805,26 +804,27 @@ free -m</pre></div>
 <li><code class="notranslate">free -m</code>：以MB为单位显示内存使用情况</li>
 </ul>
 <h2>2. 文件备份脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 文件备份脚本</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 文件备份脚本
 
-backup_dir=<span class="pl-s"><span class="pl-pds">"</span>/backup<span class="pl-pds">"</span></span>
-source_dir=<span class="pl-s"><span class="pl-pds">"</span>/home/user/documents<span class="pl-pds">"</span></span>
-timestamp=<span class="pl-s"><span class="pl-pds">$(</span>date +%Y%m%d_%H%M%S<span class="pl-pds">)</span></span>
-backup_file=<span class="pl-s"><span class="pl-pds">"</span>backup_<span class="pl-smi">$timestamp</span>.tar.gz<span class="pl-pds">"</span></span>
+backup_dir="/backup"
+source_dir="/home/user/documents"
+timestamp=$(date +%Y%m%d_%H%M%S)
+backup_file="backup_$timestamp.tar.gz"
 
-<span class="pl-k">if</span> [ <span class="pl-k">!</span> <span class="pl-k">-d</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$backup_dir</span><span class="pl-pds">"</span></span> ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$backup_dir</span><span class="pl-pds">"</span></span>
-<span class="pl-k">fi</span>
+if [ ! -d "$backup_dir" ]; then
+    mkdir -p "$backup_dir"
+fi
 
-tar -czf <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$backup_dir</span>/<span class="pl-smi">$backup_file</span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$source_dir</span><span class="pl-pds">"</span></span>
+tar -czf "$backup_dir/$backup_file" "$source_dir"
 
-<span class="pl-k">if</span> [ <span class="pl-smi">$?</span> <span class="pl-k">-eq</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>备份成功完成: <span class="pl-smi">$backup_file</span><span class="pl-pds">"</span></span>
-<span class="pl-k">else</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>备份失败!<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&amp;2</span>
-    <span class="pl-c1">exit</span> 1
-<span class="pl-k">fi</span></pre></div>
+if [ $? -eq 0 ]; then
+    echo "备份成功完成: $backup_file"
+else
+    echo "备份失败!" &gt;&amp;2
+    exit 1
+fi
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">backup_dir="/backup"</code>：定义变量，设置备份目录路径</li>
@@ -844,27 +844,28 @@ tar -czf <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b
 <li><code class="notranslate">exit 1</code>：以错误状态退出脚本</li>
 </ul>
 <h2>3. 日志文件分析脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 分析日志文件中的错误</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 分析日志文件中的错误
 
-log_file=<span class="pl-s"><span class="pl-pds">"</span>/var/log/syslog<span class="pl-pds">"</span></span>
-error_keywords=(<span class="pl-s"><span class="pl-pds">"</span>error<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>failed<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>warning<span class="pl-pds">"</span></span>)
-output_file=<span class="pl-s"><span class="pl-pds">"</span>error_report.txt<span class="pl-pds">"</span></span>
+log_file="/var/log/syslog"
+error_keywords=("error" "failed" "warning")
+output_file="error_report.txt"
 
-<span class="pl-k">if</span> [ <span class="pl-k">!</span> <span class="pl-k">-f</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$log_file</span><span class="pl-pds">"</span></span> ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>错误: 日志文件 <span class="pl-smi">$log_file</span> 不存在!<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&amp;2</span>
-    <span class="pl-c1">exit</span> 1
-<span class="pl-k">fi</span>
+if [ ! -f "$log_file" ]; then
+    echo "错误: 日志文件 $log_file 不存在!" &gt;&amp;2
+    exit 1
+fi
 
-<span class="pl-k">&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$output_file</span><span class="pl-pds">"</span></span>  <span class="pl-c"><span class="pl-c">#</span> 清空输出文件</span>
+&gt; "$output_file"  # 清空输出文件
 
-<span class="pl-k">for</span> <span class="pl-smi">keyword</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${error_keywords[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>===== <span class="pl-smi">$keyword</span> =====<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$output_file</span><span class="pl-pds">"</span></span>
-    grep -i <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$keyword</span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$log_file</span><span class="pl-pds">"</span></span> <span class="pl-k">|</span> tail -n 10 <span class="pl-k">&gt;&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$output_file</span><span class="pl-pds">"</span></span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span> <span class="pl-k">&gt;&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$output_file</span><span class="pl-pds">"</span></span>
-<span class="pl-k">done</span>
+for keyword in "${error_keywords[@]}"; do
+    echo "===== $keyword =====" &gt;&gt; "$output_file"
+    grep -i "$keyword" "$log_file" | tail -n 10 &gt;&gt; "$output_file"
+    echo "" &gt;&gt; "$output_file"
+done
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>错误报告已生成: <span class="pl-smi">$output_file</span><span class="pl-pds">"</span></span></pre></div>
+echo "错误报告已生成: $output_file"
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">error_keywords=("error" "failed" "warning")</code>：定义数组变量</li>
@@ -876,27 +877,28 @@ output_file=<span class="pl-s"><span class="pl-pds">"</span>error_report.txt<spa
 <li><code class="notranslate">&gt;&gt;</code>：追加输出到文件</li>
 </ul>
 <h2>4. 用户账户管理脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 批量添加用户</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 批量添加用户
 
-user_list=(<span class="pl-s"><span class="pl-pds">"</span>user1<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>user2<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>user3<span class="pl-pds">"</span></span>)
-default_password=<span class="pl-s"><span class="pl-pds">"</span>ChangeMe123<span class="pl-pds">"</span></span>
+user_list=("user1" "user2" "user3")
+default_password="ChangeMe123"
 
-<span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">$(</span>id -u<span class="pl-pds">)</span></span> <span class="pl-k">-ne</span> 0 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>该脚本需要root权限!<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&amp;2</span>
-    <span class="pl-c1">exit</span> 1
-<span class="pl-k">fi</span>
+if [ $(id -u) -ne 0 ]; then
+    echo "该脚本需要root权限!" &gt;&amp;2
+    exit 1
+fi
 
-<span class="pl-k">for</span> <span class="pl-smi">user</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${user_list[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span>
-    <span class="pl-k">if</span> id <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$user</span><span class="pl-pds">"</span></span> <span class="pl-k">&amp;</span><span class="pl-k">&gt;</span>/dev/null<span class="pl-k">;</span> <span class="pl-k">then</span>
-        <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>用户 <span class="pl-smi">$user</span> 已存在，跳过...<span class="pl-pds">"</span></span>
-    <span class="pl-k">else</span>
-        useradd -m -s /bin/bash <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$user</span><span class="pl-pds">"</span></span>
-        <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$user</span>:<span class="pl-smi">$default_password</span><span class="pl-pds">"</span></span> <span class="pl-k">|</span> chpasswd
-        passwd -e <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$user</span><span class="pl-pds">"</span></span>  <span class="pl-c"><span class="pl-c">#</span> 强制用户首次登录修改密码</span>
-        <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>已创建用户: <span class="pl-smi">$user</span><span class="pl-pds">"</span></span>
-    <span class="pl-k">fi</span>
-<span class="pl-k">done</span></pre></div>
+for user in "${user_list[@]}"; do
+    if id "$user" &amp;&gt;/dev/null; then
+        echo "用户 $user 已存在，跳过..."
+    else
+        useradd -m -s /bin/bash "$user"
+        echo "$user:$default_password" | chpasswd
+        passwd -e "$user"  # 强制用户首次登录修改密码
+        echo "已创建用户: $user"
+    fi
+done
+</code></pre>
 <h3>命令解释：</h3>
 <ul>
 <li><code class="notranslate">id -u</code>：显示当前用户ID(0表示root)</li>
@@ -913,19 +915,20 @@ default_password=<span class="pl-s"><span class="pl-pds">"</span>ChangeMe123<spa
 <li><code class="notranslate">&amp;&gt;/dev/null</code>：将标准输出和错误都重定向到/dev/null(丢弃)</li>
 </ul>
 <h2>5.系统监控脚本</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 获取系统信息</span>
-cpu=<span class="pl-s"><span class="pl-pds">$(</span>top -bn1 <span class="pl-k">|</span> grep load <span class="pl-k">|</span> awk <span class="pl-s"><span class="pl-pds">'</span>{printf "%.2f", $(NF-2)}<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span>
-mem=<span class="pl-s"><span class="pl-pds">$(</span>free -m <span class="pl-k">|</span> awk <span class="pl-s"><span class="pl-pds">'</span>/Mem/{print $3"MB"}<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span>
-disk=<span class="pl-s"><span class="pl-pds">$(</span>df -h <span class="pl-k">|</span> awk <span class="pl-s"><span class="pl-pds">'</span>/\/$/{print $5}<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span>
+<pre lang="shell" class="notranslate"><code class="notranslate">#!/bin/bash
+# 获取系统信息
+cpu=$(top -bn1 | grep load | awk '{printf "%.2f", $(NF-2)}')
+mem=$(free -m | awk '/Mem/{print $3"MB"}')
+disk=$(df -h | awk '/\/$/{print $5}')
 
-<span class="pl-c"><span class="pl-c">#</span> 发送警报</span>
-<span class="pl-k">if</span> <span class="pl-s"><span class="pl-pds">((</span> $(echo "<span class="pl-smi">$cpu</span> <span class="pl-k">&gt;</span> <span class="pl-c1">80</span>" <span class="pl-k">|</span> bc <span class="pl-k">-</span>l) <span class="pl-pds">))</span></span><span class="pl-k">;</span> <span class="pl-k">then</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>High CPU usage: <span class="pl-smi">$cpu</span>%<span class="pl-pds">"</span></span> <span class="pl-k">|</span> mail -s <span class="pl-s"><span class="pl-pds">"</span>Alert<span class="pl-pds">"</span></span> admin@example.com
-<span class="pl-k">fi</span>
+# 发送警报
+if (( $(echo "$cpu &gt; 80" | bc -l) )); then
+    echo "High CPU usage: $cpu%" | mail -s "Alert" admin@example.com
+fi
 
-<span class="pl-c"><span class="pl-c">#</span> 输出报告</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>CPU: <span class="pl-smi">$cpu</span> | Memory: <span class="pl-smi">$mem</span> | Disk: <span class="pl-smi">$disk</span><span class="pl-pds">"</span></span></pre></div>
+# 输出报告
+echo "CPU: $cpu | Memory: $mem | Disk: $disk"
+</code></pre>
 <h3>解释</h3>
 <ul>
 <li>top -bn1：非交互式获取系统状态</li>
@@ -957,7 +960,7 @@ if(""!=""){
 </script></div>
 </body>
 <script>
-var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
 
 let themeSettings={
@@ -1031,70 +1034,7 @@ function iFrameLoading(){
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const createClipboardHTML = (codeContent, additionalClasses = '') => `
-        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
-        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
-            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
-                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
-                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
-            </clipboard-copy>
-            <div class="copy-feedback">Copied!</div>
-        </div>
-    `;
 
-    const handleCodeElements = (selector = '') => {
-        document.querySelectorAll(selector).forEach(codeElement => {
-            const codeContent = codeElement.innerHTML;
-            const newStructure = document.createElement('div');
-            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
-            newStructure.innerHTML = createClipboardHTML(codeContent);
-
-            const parentElement = codeElement.parentElement;
-            if (selector.includes('highlight')) {
-                parentElement.insertBefore(newStructure, codeElement.nextSibling);
-                parentElement.removeChild(codeElement);
-            } else {
-                parentElement.parentElement.replaceChild(newStructure, parentElement);
-            }
-        });
-    };
-
-    handleCodeElements('pre.notranslate > code.notranslate');
-    handleCodeElements('div.highlight > pre.notranslate');
-
-    let currentFeedback = null;
-    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
-        copyButton.addEventListener('click', () => {
-            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = codeContent;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
-
-            const copyIcon = copyButton.querySelector('.octicon-copy');
-            const checkIcon = copyButton.querySelector('.octicon-check');
-            const copyFeedback = copyButton.nextElementSibling;
-
-            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
-            currentFeedback = copyFeedback;
-
-            copyIcon.classList.add('d-none');
-            checkIcon.classList.remove('d-none');
-            copyFeedback.style.display = 'block';
-            copyButton.style.borderColor = 'var(--color-success-fg)';
-
-            setTimeout(() => {
-                copyIcon.classList.remove('d-none');
-                checkIcon.classList.add('d-none');
-                copyFeedback.style.display = 'none';
-                copyButton.style.borderColor = '';
-            }, 2000);
-        });
-    });
-});
 
 </script>
 <script src='/plugins/articletoc.js'></script><script src='/plugins/lightbox.js'></script>
