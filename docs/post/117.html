@@ -25,7 +25,7 @@ PVE 9.0 基于 Debian 13，除了换 Debian 的软件源以外，还需要编辑
 <meta property="og:url" content="https://bbs.017121.xyz/post/117.html">
 <meta property="og:image" content="/img/123.png">
 <title>PVE的一些基础设置</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -49,17 +49,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     body {padding: 8px;}
     .postTitle{font-size:24px;}
 }
-.copy-feedback {
-    display: none;
-    position: absolute;
-    top: 10px;
-    right: 50px;
-    color: var(--color-fg-on-emphasis);
-    background-color: var(--color-fg-muted);
-    border-radius: 3px;
-    padding: 5px 8px;
-    font-size: 12px;
-}
+
 </style>
 <style>/* 基础Body样式 */ body { min-width: 200px; max-width: 920px; margin: 20px auto; padding: 45px; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji; color: #595959; font-size: 16px; line-height: 1.8em; background-color: rgba(255,255,255,0.9); word-wrap: break-word; } /* 暗黑模式适配 */ html[data-color-mode='dark'] body { background-color: #0d1117 !important; color: #c9d1d9 !important; } html[data-color-mode='dark'] { background-color: #0d1117 !important; } /* 元素样式优化 */ blockquote { margin-left: 0; background-color: #ebf4ff; border-color: #7f9cf5; padding-top: .5rem; padding-bottom: .5rem; color: #667eea; } strong { color: #5a67d8; } code, a { color: #5a67d8; } a { border-color: #667eea; border-bottom: 0; } code { background-color: #ebf4ff; } blockquote, details, dl, ol, p, pre, table, ul { margin-bottom: 1rem; } ol { list-style: decimal; } ul { list-style: disc; } ol, ul { padding-left: 2em; } h1, h2 { border-color: #5a67d8; border-style: solid; border-top-width: 0; border-right-width: 0; font-weight: 500; padding-top: .25rem; padding-bottom: .25rem; padding-left: .75rem; } h1 { border-bottom: 0 !important; border-left-width: 0; } h2 { border-bottom: 1px solid #eaecef !important; border-left-width: 6px; } h1, h2, h3, h4, h5, h6 { margin-bottom: 16px; line-height: 1.25; } blockquote { padding-top: .5rem; padding-bottom: .5rem; padding-left: 1rem; padding-right: .5rem; border-left: .25em solid; } blockquote>:last-child { margin-bottom: 0; } blockquote>:first-child { margin-top: 0; } strong { font-weight: 700; } strong::before { content: '「'; } strong::after { content: '」'; } code, a { font-weight: 500; } code, a { font-size: unset; } a { text-decoration: none; } .footnote-ref { border-width: 0; } code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; } pre>code { font-weight: 400; color: unset; line-height: 1.6; } picture img { border-radius: 6px; display: block; margin: 10px 0; object-fit: contain; box-shadow: 2px 4px 7px #999; } img { max-width: 100%; display: block; margin: 10px 0; object-fit: contain; border-radius: 6px; box-shadow: 2px 4px 7px #999; } picture { display: flex; flex-direction: column; align-items: flex-start; margin-top: 6px; margin-bottom: 6px; } pre, pre code[class*="language-"] { display: block; overflow-x: auto; padding: 0; } pre code[class*="language-"] { padding: 12px; padding-top: 6px; } .svg-markmap-box { min-height: 20rem; width: 100%; } .footnotes { padding-top: .5rem; padding-bottom: .5rem; } code[class*="language-"], pre[class*="language-"] { color: #f8f8f2; background: none; text-shadow: 0 1px rgba(0, 0, 0, .3); font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace; font-size: 1em; text-align: left; white-space: pre; word-spacing: normal; word-break: normal; word-wrap: normal; line-height: 1.5; -moz-tab-size: 4; -o-tab-size: 4; tab-size: 4; -webkit-hyphens: none; -moz-hyphens: none; -ms-hyphens: none; hyphens: none; } /* 代码块修复 */ pre[class*="language-"] { padding: 1em; margin: .5em 0; overflow-x: auto; overflow-y: hidden; border-radius: 6px; } :not(pre)>code[class*="language-"], pre[class*="language-"] { background: #272822; } :not(pre)>code[class*="language-"] { padding: .1em; border-radius: .3em; white-space: normal; } .token.comment, .token.prolog, .token.doctype, .token.cdata { color: #8292a2; } .token.punctuation { color: #f8f8f2; } .token.namespace { opacity: .7; } .token.property, .token.tag, .token.constant, .token.symbol, .token.deleted { color: #f92672; } .token.boolean, .token.number { color: #ae81ff; } .token.selector, .token.attr-name, .token.string, .token.char,.token.builtin, .token.inserted { color: #a6e22e; } .token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string, .token.variable { color: #f8f8f2; } .token.atrule, .token.attr-value, .token.function, .token.class-name { color: #e6db74; } .token.keyword { color: #66d9ef; } .token.regex, .token.important { color: #fd971f; } .token.important, .token.bold { font-weight: 700; } .token.italic { font-style: italic; } .token.entity { cursor: help; } h3 { padding-left: .75rem; border-left: 4px solid #5a67d8; } /* 移动端适配：屏幕小于600px时减小内边距 */ @media (max-width: 600px) { body { padding: 8px !important; } } </style>
 
@@ -99,83 +89,90 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>Debian 13 软件源变更为 <code class="notranslate">DEB822</code> 格式 <code class="notranslate">/etc/apt/sources.list.d/debian.sources</code> ，不再是传统格式 <code class="notranslate">/etc/apt/sources.list</code></p>
 <p>与常规的 Debian 13 一样，将 <code class="notranslate">/etc/apt/sources.list.d/debian.sources</code> 中默认源全部删除，将其替换为清华源</p>
 <p>/etc/apt/sources.list.d/debian.sources</p>
-<div class="highlight highlight-text-md"><pre class="notranslate">Types: deb
-URIs: <span class="pl-corl">https://mirrors.tuna.tsinghua.edu.cn/debian</span>
+<pre lang="markdown" class="notranslate"><code class="notranslate">Types: deb
+URIs: https://mirrors.tuna.tsinghua.edu.cn/debian
 Suites: trixie trixie-updates trixie-backports
 Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
-<span class="pl-mh"># <span class="pl-en">默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释</span></span>
+# 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释
 
-<span class="pl-mh"># <span class="pl-en">Types: deb-src</span></span>
+# Types: deb-src
 
-<span class="pl-mh"># <span class="pl-en">URIs: <span class="pl-corl">https://mirrors.tuna.tsinghua.edu.cn/debian</span></span></span>
+# URIs: https://mirrors.tuna.tsinghua.edu.cn/debian
 
-<span class="pl-mh"># <span class="pl-en">Suites: trixie trixie-updates trixie-backports</span></span>
+# Suites: trixie trixie-updates trixie-backports
 
-<span class="pl-mh"># <span class="pl-en">Components: main contrib non-free non-free-firmware</span></span>
+# Components: main contrib non-free non-free-firmware
 
-<span class="pl-mh"># <span class="pl-en">Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg</span></span>
+# Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
-<span class="pl-mh"># <span class="pl-en">以下安全更新软件源包含了官方源与镜像站配置，如有需要可自行修改注释切换</span></span>
+# 以下安全更新软件源包含了官方源与镜像站配置，如有需要可自行修改注释切换
 
 Types: deb
-URIs: <span class="pl-corl">https://security.debian.org/debian-security</span>
+URIs: https://security.debian.org/debian-security
 Suites: trixie-security
 Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
-<span class="pl-mh"># <span class="pl-en">Types: deb-src</span></span>
+# Types: deb-src
 
-<span class="pl-mh"># <span class="pl-en">URIs: <span class="pl-corl">https://security.debian.org/debian-security</span></span></span>
+# URIs: https://security.debian.org/debian-security
 
-<span class="pl-mh"># <span class="pl-en">Suites: trixie-security</span></span>
+# Suites: trixie-security
 
-<span class="pl-mh"># <span class="pl-en">Components: main contrib non-free non-free-firmware</span></span>
+# Components: main contrib non-free non-free-firmware
 
-<span class="pl-mh"># <span class="pl-en">Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg</span></span></pre></div>
+# Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+</code></pre>
 <h3>企业源 <a href="#%E4%BC%81%E4%B8%9A%E6%BA%90">​</a></h3>
 <p>将 PVE 的企业源 <code class="notranslate">/etc/apt/sources.list.d/pve-enterprise.sources</code> 注释掉（也可以直接删除）</p>
 <p>/etc/apt/sources.list.d/pve-enterprise.sources</p>
-<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-mh"># <span class="pl-en">Types: deb</span></span>
+<pre lang="markdown" class="notranslate"><code class="notranslate"># Types: deb
 
-<span class="pl-mh"># <span class="pl-en">URIs: <span class="pl-corl">https://enterprise.proxmox.com/debian/pve</span></span></span>
+# URIs: https://enterprise.proxmox.com/debian/pve
 
-<span class="pl-mh"># <span class="pl-en">Suites: trixie</span></span>
+# Suites: trixie
 
-<span class="pl-mh"># <span class="pl-en">Components: pve-enterprise</span></span>
+# Components: pve-enterprise
 
-<span class="pl-mh"># <span class="pl-en">Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg</span></span></pre></div>
+# Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+</code></pre>
 <h3>Ceph 源 <a href="#ceph-%E6%BA%90">​</a></h3>
 <p>将 PVE 的 Ceph 源 <code class="notranslate">/etc/apt/sources.list.d/ceph.sources</code> 也替换成清华源</p>
 <p>/etc/apt/sources.list.d/ceph.sources</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">Types: deb
+<pre lang="bash" class="notranslate"><code class="notranslate">Types: deb
 URIs: https://mirrors.tuna.tsinghua.edu.cn/proxmox/debian/ceph-squid
 Suites: trixie
 Components: no-subscription
-Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg</pre></div>
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+</code></pre>
 <h3>无订阅源 <a href="#%E6%97%A0%E8%AE%A2%E9%98%85%E6%BA%90">​</a></h3>
 <p>在 <code class="notranslate">/etc/apt/sources.list.d</code> 目录下创建 <code class="notranslate">pve-no-subscription.sources</code> 文件，填上以下内容</p>
 <p>/etc/apt/sources.list.d/pve-no-subscription.sources</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">Types: deb
+<pre lang="bash" class="notranslate"><code class="notranslate">Types: deb
 URIs: https://mirrors.tuna.tsinghua.edu.cn/proxmox/debian/pve
 Suites: trixie
 Components: pve-no-subscription
-Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg</pre></div>
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+</code></pre>
 <h3>CT 模板源 <a href="#ct-%E6%A8%A1%E6%9D%BF%E6%BA%90">​</a></h3>
 <p>如果你需要用到 PVE 中的 LXC 容器，那么还需要替换一下 CT 模板源，否则下载模板会非常的慢</p>
 <p>将 <code class="notranslate">/usr/share/perl5/PVE/APLInfo.pm</code> 文件中默认的源地址 <code class="notranslate">http://download.proxmox.com</code> 替换为</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">https://mirrors.tuna.tsinghua.edu.cn/proxmox</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">https://mirrors.tuna.tsinghua.edu.cn/proxmox
+</code></pre>
 <p>可以使用如下命令修改，重启后生效</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">cp /usr/share/perl5/PVE/APLInfo.pm /usr/share/perl5/PVE/APLInfo.pm_back
-sed -i <span class="pl-s"><span class="pl-pds">'</span>s|http://download.proxmox.com|https://mirrors.tuna.tsinghua.edu.cn/proxmox|g<span class="pl-pds">'</span></span> /usr/share/perl5/PVE/APLInfo.pm</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">cp /usr/share/perl5/PVE/APLInfo.pm /usr/share/perl5/PVE/APLInfo.pm_back
+sed -i 's|http://download.proxmox.com|https://mirrors.tuna.tsinghua.edu.cn/proxmox|g' /usr/share/perl5/PVE/APLInfo.pm
+</code></pre>
 <h3>删除订阅弹窗 <a href="#%E5%88%A0%E9%99%A4%E8%AE%A2%E9%98%85%E5%BC%B9%E7%AA%97">​</a></h3>
 <p>尽管我们使用的 PVE 是免费版，但如果你没有订阅，每次访问网页时，都会有一个“无有效订阅”的弹窗</p>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a6c006c64312cbe5d23ad50acf5e8bacbdfb4bcef12d04ee22433c86ffb32389/68747470733a2f2f73332e7a68696368616f2e6f72672f696d616765732f7076652d696e7374616c6c6174696f6e2d737562736372697074696f6e2d706f702d75702e77656270"><img src="https://camo.githubusercontent.com/a6c006c64312cbe5d23ad50acf5e8bacbdfb4bcef12d04ee22433c86ffb32389/68747470733a2f2f73332e7a68696368616f2e6f72672f696d616765732f7076652d696e7374616c6c6174696f6e2d737562736372697074696f6e2d706f702d75702e77656270" alt="订阅弹窗" data-canonical-src="https://s3.zhichao.org/images/pve-installation-subscription-pop-up.webp" style="max-width: 100%;"></a></p>
 <p>订阅弹窗</p>
 <p>弹窗代码在 <code class="notranslate">/usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js</code> 中，通过 <code class="notranslate">void({...})</code> 可以让弹窗部分代码不执行，实现删除弹窗的效果。</p>
 <p>因此，直接执行以下命令即可实现删除订阅弹窗</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sed -Ezi.bak <span class="pl-s"><span class="pl-pds">"</span>s/(Ext.Msg.show\(\{\s+title: gettext\('No valid sub)/void\(\{ \/\/\1/g<span class="pl-pds">"</span></span> /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js <span class="pl-k">&amp;&amp;</span> systemctl restart pveproxy.service</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sed -Ezi.bak "s/(Ext.Msg.show\(\{\s+title: gettext\('No valid sub)/void\(\{ \/\/\1/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js &amp;&amp; systemctl restart pveproxy.service
+</code></pre>
 <h2>硬盘 <a href="#%E7%A1%AC%E7%9B%98">​</a></h2>
 <h3>合并 local 与 local-lvm <a href="#%E5%90%88%E5%B9%B6-local-%E4%B8%8E-local-lvm">​</a></h3>
 <p>提示</p>
@@ -189,15 +186,18 @@ sed -i <span class="pl-s"><span class="pl-pds">'</span>s|http://download.proxmox
 <ol>
 <li>删除 <code class="notranslate">local-lvm</code> 分区</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">lvremove /dev/pve/data</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">lvremove /dev/pve/data
+</code></pre>
 <ol start="2">
 <li>扩容 local</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">lvextend -l +100%FREE /dev/pve/root</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">lvextend -l +100%FREE /dev/pve/root
+</code></pre>
 <ol start="3">
 <li>扩展文件系统</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">resize2fs /dev/pve/root</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">resize2fs /dev/pve/root
+</code></pre>
 <ol start="4">
 <li>在 Web UI 上删除 local-lvm，然后编辑 local 勾选所有内容</li>
 </ol>
@@ -208,23 +208,28 @@ sed -i <span class="pl-s"><span class="pl-pds">'</span>s|http://download.proxmox
 <ol>
 <li>关闭 Swap</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">swapoff /dev/mapper/pve-swap</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">swapoff /dev/mapper/pve-swap
+</code></pre>
 <ol start="2">
 <li>编辑 <code class="notranslate">/etc/fstab</code>，注释掉 Swap 挂载行</li>
 </ol>
-<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-mh"># <span class="pl-en">/dev/pve/swap none swap sw 0 0</span></span></pre></div>
+<pre lang="markdown" class="notranslate"><code class="notranslate"># /dev/pve/swap none swap sw 0 0
+</code></pre>
 <ol start="3">
 <li>删除 swap 的 LVM 卷</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">lvremove /dev/pve/swap</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">lvremove /dev/pve/swap
+</code></pre>
 <ol start="4">
 <li>扩展 <code class="notranslate">pve-root</code> 卷到全部剩余空间</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">lvextend -l +100%FREE /dev/mapper/pve-root</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">lvextend -l +100%FREE /dev/mapper/pve-root
+</code></pre>
 <ol start="5">
 <li>扩展文件系统</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">resize2fs /dev/mapper/pve-root</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">resize2fs /dev/mapper/pve-root
+</code></pre>
 <h3>添加硬盘 <a href="#%E6%B7%BB%E5%8A%A0%E7%A1%AC%E7%9B%98">​</a></h3>
 <p>如果想给 PVE 添加硬盘，首先需要将硬盘挂载到 PVE 上，然后再在 Web UI 中添加<strong>存储</strong>。其中挂载到 PVE 的步骤与常规 Debian 挂载硬盘相同，不了解的可以参考<a href="https://zhichao.org/posts/a1207e" rel="nofollow">《Linux 挂载磁盘的两种方式》</a></p>
 <p>完成挂载后，来到 <code class="notranslate">数据中心 -&gt; 存储 -&gt; 添加 -&gt; 目录</code> 填写上 ID 和挂载的目录，内容勾选所有选项，最后点击添加即可</p>
@@ -234,10 +239,11 @@ sed -i <span class="pl-s"><span class="pl-pds">'</span>s|http://download.proxmox
 <h3>DHCP <a href="#dhcp">​</a></h3>
 <p>如果你的网络环境经常变动，则可以将静态 IP 修改为 DHCP，通过 DHCP 分配 IP，方便网络变动后连接 PVE 设备</p>
 <p>安装 <code class="notranslate">isc-dhcp-client</code></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">apt install isc-dhcp-client</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">apt install isc-dhcp-client
+</code></pre>
 <p>编辑 <code class="notranslate">/etc/network/interfaces</code>，将 <code class="notranslate">static</code> 修改为 <code class="notranslate">dhcp</code>，然后将地址和网关删除</p>
 <p>/etc/network/interfaces</p>
-<div class="highlight highlight-source-diff"><pre class="notranslate">auto lo
+<pre lang="diff" class="notranslate"><code class="notranslate">auto lo
 iface lo inet loopback
 
 iface enp4s0 inet manual
@@ -251,15 +257,18 @@ iface vmbr0 inet static
         bridge-stp off
         bridge-fd 0
 
-source /etc/network/interfaces.d/*</pre></div>
+source /etc/network/interfaces.d/*
+</code></pre>
 <h3>SLAAC <a href="#slaac">​</a></h3>
 <p>之前一直想给 PVE 添加 IPv6 地址，但通过下面这行代码获取的 IPv6 会同时启用 SLAAC 和 DHCPv6，总会遇到一些奇奇怪怪的<strong>问题</strong>。</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">iface vmbr0 inet6 auto</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">iface vmbr0 inet6 auto
+</code></pre>
 <p>后面发现可以直接在 <code class="notranslate">/etc/network/interfaces</code> 中添加下面这行代码，来启用 SLAAC 获取 IPv6 地址，目前使用下来还没遇到过问题。</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">post-up <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>2<span class="pl-pds">"</span></span> <span class="pl-k">&gt;</span> /proc/sys/net/ipv6/conf/vmbr0/accept_ra</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">post-up echo "2" &gt; /proc/sys/net/ipv6/conf/vmbr0/accept_ra
+</code></pre>
 <p>完整配置如下：</p>
 <p>/etc/network/interfaces</p>
-<div class="highlight highlight-source-diff"><pre class="notranslate">auto lo
+<pre lang="diff" class="notranslate"><code class="notranslate">auto lo
 iface lo inet loopback
 
 iface enp3s0 inet manual
@@ -271,14 +280,16 @@ iface vmbr0 inet dhcp
         bridge-fd 0
         post-up echo "2" &gt; /proc/sys/net/ipv6/conf/vmbr0/accept_ra
 
-source /etc/network/interfaces.d/*</pre></div>
+source /etc/network/interfaces.d/*
+</code></pre>
 <p>接着重启一下网络，过一小会应该就能获取到 IPv6 了</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">systemctl restart networking</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">systemctl restart networking
+</code></pre>
 <h3>网卡灯不亮（无网络） <a href="#%E7%BD%91%E5%8D%A1%E7%81%AF%E4%B8%8D%E4%BA%AE-%E6%97%A0%E7%BD%91%E7%BB%9C">​</a></h3>
 <p>常见于移除/更换了 PCI-E 设备，比如显卡、 M.2 硬盘，我是在装完系统后<strong>拔下显卡</strong>后出现的问题，主要原因是拔下显卡后，网卡的编号发生了改变，而 PVE 的网络配置却不会跟着改变。</p>
 <p>查看 <code class="notranslate">/etc/network/interfaces</code> 可以看到，网卡为 <code class="notranslate">enp4s0</code>，而通过 <code class="notranslate">ip a</code> 查看，此时的网卡已经变为了 <code class="notranslate">enp3s0</code>，只需要将两处 <code class="notranslate">enp4s0</code> 修改为 <code class="notranslate">enp3s0</code></p>
 <p>/etc/network/interfaces</p>
-<div class="highlight highlight-source-diff"><pre class="notranslate">auto lo
+<pre lang="diff" class="notranslate"><code class="notranslate">auto lo
 iface lo inet loopback
 
 iface enp4s0 inet manual
@@ -291,29 +302,33 @@ iface vmbr0 inet dhcp
         bridge-stp off
         bridge-fd 0
 
-source /etc/network/interfaces.d/*</pre></div>
+source /etc/network/interfaces.d/*
+</code></pre>
 <p>然后重启一下网络，就可以恢复了</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">systemctl restart networking</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">systemctl restart networking
+</code></pre>
 <p>如果你经常新增/减少 PCI-E 设备，可以考虑将网卡命名修改回传统名称，详见下方<a href="#%E4%BF%AE%E6%94%B9%E7%BD%91%E5%8D%A1%E5%90%8D">修改网卡名</a></p>
 <h3>修改网卡名 <a href="#%E4%BF%AE%E6%94%B9%E7%BD%91%E5%8D%A1%E5%90%8D">​</a></h3>
 <p>要想将网卡修改回 <code class="notranslate">eth0</code> 这样的传统名称，只需要编辑启动参数，在 <code class="notranslate">/etc/default/grub</code> 配置中加上 <code class="notranslate">net.ifnames=0 biosdevname=0</code></p>
 <p>/etc/default/grub</p>
-<div class="highlight highlight-source-diff"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> If you change this file, run 'update-grub' afterwards to update</span>
-<span class="pl-c"><span class="pl-c">#</span> /boot/grub/grub.cfg.</span>
-<span class="pl-c"><span class="pl-c">#</span> For full documentation of the options in this file, see:</span>
-<span class="pl-c"><span class="pl-c">#</span>   info -f grub -n 'Simple configuration'</span>
+<pre lang="diff" class="notranslate"><code class="notranslate"># If you change this file, run 'update-grub' afterwards to update
+# /boot/grub/grub.cfg.
+# For full documentation of the options in this file, see:
+#   info -f grub -n 'Simple configuration'
 
 GRUB_DEFAULT=0
 GRUB_TIMEOUT=5
 GRUB_DISTRIBUTOR=`lsb_release -i -s 2&gt; /dev/null || echo Debian`
 GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 GRUB_CMDLINE_LINUX_DEFAULT="quiet net.ifnames=0 biosdevname=0"
-GRUB_CMDLINE_LINUX=""</pre></div>
+GRUB_CMDLINE_LINUX=""
+</code></pre>
 <p>然后更新 grub 后重启，网卡名就会变成传统的 <code class="notranslate">eth0</code>、<code class="notranslate">eth1</code></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">update-grub</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">update-grub
+</code></pre>
 <p><strong>重启前</strong>，别忘了把 <code class="notranslate">/etc/network/interfaces</code> 中的网卡名也修改成 <code class="notranslate">eth0</code>，否则会断网</p>
 <p>/etc/network/interfaces</p>
-<div class="highlight highlight-source-diff"><pre class="notranslate">auto lo
+<pre lang="diff" class="notranslate"><code class="notranslate">auto lo
 iface lo inet loopback
 
 iface enp4s0 inet manual
@@ -326,7 +341,8 @@ iface vmbr0 inet dhcp
         bridge-stp off
         bridge-fd 0
 
-source /etc/network/interfaces.d/*</pre></div>
+source /etc/network/interfaces.d/*
+</code></pre>
 <h2>网络唤醒 WOL <a href="#%E7%BD%91%E7%BB%9C%E5%94%A4%E9%86%92-wol">​</a></h2>
 <p>提示</p>
 <p>需要在 BIOS 中开启 PCI-E 唤醒</p>
@@ -335,19 +351,21 @@ source /etc/network/interfaces.d/*</pre></div>
 <ol>
 <li>安装 ethtool 工具</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">apt install ethtool</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">apt install ethtool
+</code></pre>
 <ol start="2">
 <li>查看网卡名称 <code class="notranslate">ip a</code></li>
 <li>查看网卡信息</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">ethtool eth0</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">ethtool eth0
+</code></pre>
 <ol start="4">
 <li>观察 <code class="notranslate">Supports Wake-on</code> 与 <code class="notranslate">Wake-on</code></li>
 </ol>
 <p>提示</p>
 <p><code class="notranslate">supports wake-on</code> 判断该网卡是否支持 WOL 唤醒，若值为 pumbg 则表示支持 WOL</p>
 <p><code class="notranslate">Wake-on</code> 值为 d 则表示 WOL 禁用状态，g 则为开启，PVE 默认为 d</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">Settings <span class="pl-k">for</span> eth0:
+<pre lang="bash" class="notranslate"><code class="notranslate">Settings for eth0:
         Supported ports: [ TP    MII ]
         Supported link modes:   10baseT/Half 10baseT/Full
                                 100baseT/Half 100baseT/Full
@@ -380,24 +398,28 @@ source /etc/network/interfaces.d/*</pre></div>
         Wake-on: d
         Current message level: 0x0000003f (63)
                                drv probe link timer ifdown ifup
-        Link detected: yes</pre></div>
+        Link detected: yes
+</code></pre>
 <ol start="5">
 <li>开启 WOL 网络唤醒</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">ethtool -s eth0 wol g</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">ethtool -s eth0 wol g
+</code></pre>
 <h3>开机运行 <a href="#%E5%BC%80%E6%9C%BA%E8%BF%90%E8%A1%8C">​</a></h3>
 <p>由于每次开机时，<code class="notranslate">Wake-on</code> 的值都会重置为 d，因此需要在开机时自动运行开启 WOL 的命令</p>
 <ol>
 <li>编辑 <code class="notranslate">/etc/rc.local</code> 文件</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
 ethtool -s eth0 wol g
 
-<span class="pl-c1">exit</span> 0</pre></div>
+exit 0
+</code></pre>
 <ol start="2">
 <li>赋予运行权限</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">chmod +x /etc/rc.local</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">chmod +x /etc/rc.local
+</code></pre>
 <ol start="3">
 <li>重启并按上一步骤查看 <code class="notranslate">Wake-on</code> 是否自动在开机时自动修改为 g 即可</li>
 </ol></div>
@@ -425,7 +447,7 @@ if(""!=""){
 </script></div>
 </body>
 <script>
-var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
 
 let themeSettings={
@@ -499,70 +521,7 @@ function iFrameLoading(){
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const createClipboardHTML = (codeContent, additionalClasses = '') => `
-        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
-        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
-            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
-                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
-                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
-            </clipboard-copy>
-            <div class="copy-feedback">Copied!</div>
-        </div>
-    `;
 
-    const handleCodeElements = (selector = '') => {
-        document.querySelectorAll(selector).forEach(codeElement => {
-            const codeContent = codeElement.innerHTML;
-            const newStructure = document.createElement('div');
-            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
-            newStructure.innerHTML = createClipboardHTML(codeContent);
-
-            const parentElement = codeElement.parentElement;
-            if (selector.includes('highlight')) {
-                parentElement.insertBefore(newStructure, codeElement.nextSibling);
-                parentElement.removeChild(codeElement);
-            } else {
-                parentElement.parentElement.replaceChild(newStructure, parentElement);
-            }
-        });
-    };
-
-    handleCodeElements('pre.notranslate > code.notranslate');
-    handleCodeElements('div.highlight > pre.notranslate');
-
-    let currentFeedback = null;
-    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
-        copyButton.addEventListener('click', () => {
-            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = codeContent;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
-
-            const copyIcon = copyButton.querySelector('.octicon-copy');
-            const checkIcon = copyButton.querySelector('.octicon-check');
-            const copyFeedback = copyButton.nextElementSibling;
-
-            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
-            currentFeedback = copyFeedback;
-
-            copyIcon.classList.add('d-none');
-            checkIcon.classList.remove('d-none');
-            copyFeedback.style.display = 'block';
-            copyButton.style.borderColor = 'var(--color-success-fg)';
-
-            setTimeout(() => {
-                copyIcon.classList.remove('d-none');
-                checkIcon.classList.add('d-none');
-                copyFeedback.style.display = 'none';
-                copyButton.style.borderColor = '';
-            }, 2000);
-        });
-    });
-});
 
 </script>
 <script src='/plugins/articletoc.js'></script><script src='/plugins/lightbox.js'></script>
